@@ -48,7 +48,8 @@ button,input{font:inherit;color:inherit}
 #landing{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,90px) max(5vw,18px) 60px;color:#fff}
 #landing .fluid{background:#1e3264}
 .l-in{position:relative;z-index:3;max-width:1320px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
-.l-left{min-width:0}
+.l-left{min-width:0;overflow:visible}
+.l-title{overflow-wrap:normal}
 .l-right{position:relative;height:min(78vh,640px);min-height:420px}
 .l-phone{position:absolute;right:4%;top:2%;width:62%;aspect-ratio:9/14;border-radius:34px;overflow:hidden;background:#0e0e10;border:8px solid #0e0e10;box-shadow:0 40px 90px rgba(0,0,0,.4);transform:rotate(6deg);animation:floatA 7s ease-in-out infinite alternate}
 .l-phone video{width:100%;height:100%;object-fit:cover}
@@ -1079,9 +1080,11 @@ function shareX(){const s=current.stats,c=club(current);
 $('#ltitle').insertAdjacentHTML('beforeend','<span style="white-space:nowrap;display:inline-flex;color:#cdf564;text-shadow:0 .05em 0 #0e0e10">'+[...'Trenched'].map((ch,i)=>`<span class="ch" style="--i:${i+3}">${ch}</span>`).join('')+'</span>');
 // shrink the headline until "Trenched" fits its column, at any width
 function fitTitle(){const t=$('#ltitle'),w=t.querySelector('span[style*="nowrap"]');if(!w)return;t.style.fontSize='';
-  const max=t.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(t).fontSize),n=0;
-  while(w.scrollWidth>max&&n++<40){fs*=.95;t.style.fontSize=fs+'px';}}
-fitTitle();addEventListener('resize',fitTitle);document.fonts&&document.fonts.ready.then(fitTitle);
+  const max=t.parentElement.getBoundingClientRect().width-8;let fs=parseFloat(getComputedStyle(t).fontSize),n=0;
+  while(w.getBoundingClientRect().width>max&&n++<60){fs*=.95;t.style.fontSize=fs+'px';}}
+fitTitle();addEventListener('resize',fitTitle);
+if(document.fonts){document.fonts.ready.then(fitTitle);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitTitle);}
+[300,1000,2500].forEach(ms=>setTimeout(fitTitle,ms));
 try{$('#lcard').innerHTML=TrenchedCard.svg({w:'7xKp…Q2vR',p:-18427,n:412,r:32,b:'GIGASLOP',f:'NOODLE',m:51460,k:'@trenchwizard',x:'@0xBagDaddy',c:0});}catch(e){}
 // $TRENCHED contract address slot (set TRENCHED_CA on the server)
 const TCA=window.TRENCHED_CA||'',TTK=window.TRENCHED_TICKER||'$TRENCHED';
