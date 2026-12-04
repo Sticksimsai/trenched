@@ -11,6 +11,8 @@ const { buildWrapped, kolLeaderboard } = require('./lib/wrapped');
 const card = require('./lib/card');
 const nft = require('./lib/nft');
 const art = require('./lib/art');
+const store = require('./lib/store');
+for (const m of store.minted.values()) nft.minted.set(m.wallet, { asset: m.asset, signature: m.signature });
 
 const KEY = process.env.SOLANATRACKER_API_KEY || '';
 const CA = (process.env.TRENCHED_CA || '').trim();
@@ -140,6 +142,12 @@ http.createServer(async (req, res) => {
     }
     if (p === '/card.js') return send(res, 200, fs.readFileSync(CARD_JS, 'utf8'), 'application/javascript; charset=utf-8', { 'cache-control': 'public, max-age=300' });
 
+    if (p === '/api/minted') {
+      const b = store.mintBoard(24);
+      const view = (e) => ({ wallet: e.wallet, pnl: e.pnl, tokens: e.tokens, club: e.club, asset: e.asset, png: e.cardId ? `/api/nft/${e.cardId}.png` : null, at: e.at });
+      return send(res, 200, { count: b.count, checked: b.checked, top: b.top.map(view), bottom: b.bottom.map(view), recent: b.recent.map(view) }, 'application/json', { 'cache-control': 'public, max-age=30' });
+    }
+
     if (p === '/api/kols') {
       if (!KEY) return send(res, 503, { error: 'no_api_key' });
       return send(res, 200, await cached('kols', TTL_KOLS, () => kolLeaderboard(KEY)));
@@ -158,6 +166,10 @@ http.createServer(async (req, res) => {
         out.art = art.ensure(wallet, w);
         const m = nft.minted.get(wallet);
         if (m) out.minted = m;
+        const clubName = card.CLUBS[card.clubIndex(w)]?.name || '';
+        if (!w.demo) store.recordCheck(w, clubName);
+        const t = store.twin(wallet, w.stats.totalPnl, w.stats.tokens);
+        if (t) out.twin = t;
       }
       return send(res, 200, out);
     }
@@ -195,7 +207,13 @@ http.createServer(async (req, res) => {
     if (p === '/api/mint/send' && req.method === 'POST') {
       const { asset, tx } = await readBody(req);
       if (!asset || !tx) return send(res, 400, { error: 'Missing transaction.' });
-      return send(res, 200, await nft.finishMint(asset, tx));
+      const r = await nft.finishMint(asset, tx);
+      try {
+        const w = await getWrapped(r.wallet);
+        const c = card.cardData(w);
+        store.recordMint({ wallet: r.wallet, asset: r.asset, signature: r.signature, cardId: nft.encodeId(c), pnl: w.stats.totalPnl, tokens: w.stats.tokens, club: card.CLUBS[card.clubIndex(w)]?.name || '' });
+      } catch (e) { console.warn('[store] mint record', e.message); }
+      return send(res, 200, r);
     }
 
     if (!p.startsWith('/api')) return send(res, 200, pageHtml(req, url), 'text/html; charset=utf-8');

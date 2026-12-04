@@ -47,6 +47,20 @@ button,input{font:inherit;color:inherit}
 <style>
 #landing{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,90px) max(5vw,18px) 60px;color:#fff}
 #landing .fluid{background:#1e3264}
+#wall{position:relative;background:#0b0b0d;color:#fff;padding:clamp(40px,6vw,80px) max(5vw,18px) clamp(50px,7vw,100px)}
+.wl-in{max-width:1300px;margin:0 auto}.wl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.wl-title{font-family:var(--disp);font-weight:900;font-size:clamp(34px,4.4vw,64px);line-height:.95;letter-spacing:-.02em;margin-top:12px}.wl-title em{font-style:normal;color:#ff4f6d}
+.wl-sub{opacity:.7;margin-top:10px;font-size:15px}
+.wl-tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:5px;border-radius:999px}.wl-tabs button{background:none;border:0;color:#fff;font:inherit;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:.7}.wl-tabs button.on{background:#cdf564;color:#0e0e10;opacity:1}
+.wl-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.wl-c{flex:none;width:clamp(180px,17vw,230px);scroll-snap-align:start;text-decoration:none;color:#fff;opacity:0;transform:translateY(20px);animation:wlc .5s var(--spring) forwards}
+@keyframes wlc{to{opacity:1;transform:none}}
+.wl-img{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#1a1a20;box-shadow:0 20px 50px rgba(0,0,0,.4)}.wl-img img{width:100%;height:100%;object-fit:cover;display:block}
+.wl-rank{position:absolute;top:10px;left:10px;background:#0e0e10;color:#cdf564;font-family:var(--disp);font-weight:900;font-size:18px;padding:4px 10px;border-radius:10px}
+.wl-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;gap:8px}.wl-meta b{font-weight:800;font-size:14px}.wl-meta span{font-family:var(--disp);font-weight:900;font-size:18px}.wl-meta .g{color:#1ed760}.wl-meta .r{color:#ff4f6d}
+.wl-club{font-size:12px;opacity:.6;margin-top:2px}
+.wl-empty{flex:none;width:clamp(180px,17vw,230px)}.wl-empty .wl-img{border:2px dashed rgba(255,255,255,.2);background:transparent;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:14px;opacity:.7;padding:16px}
+
 .l-in{position:relative;z-index:3;max-width:1320px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
 .l-left{min-width:0;overflow:visible}
 .l-title{overflow-wrap:normal}
@@ -138,6 +152,14 @@ button,input{font:inherit;color:inherit}
     <div class="l-card" id="lcard"></div>
   </div></div>
   <div class="l-mq" id="lmq"></div>
+</section>
+
+<section id="wall">
+  <div class="wl-in">
+    <div class="wl-head"><div><span class="l-tag"><b></b>Minted wall</span><h2 class="wl-title">The leaderboard of <em>pain</em> &amp; profit</h2><p class="wl-sub" id="wlStats">Every card here was minted on-chain by the wallet that earned it.</p></div>
+      <div class="wl-tabs" id="wlTabs"><button data-k="top" class="on">Top PnL</button><button data-k="bottom">Biggest losses</button><button data-k="recent">Latest</button></div></div>
+    <div class="wl-row" id="wlRow"></div>
+  </div>
 </section>
 
 <!-- ================= LOADING ================= -->
@@ -448,6 +470,17 @@ button,input{font:inherit;color:inherit}
 .lolc{display:flex;flex-direction:column;align-items:center;gap:3px}.lolc .coin{width:clamp(40px,4vw,56px);height:clamp(40px,4vw,56px);box-shadow:0 8px 20px rgba(0,0,0,.4)}.lolc b{font-size:12px;font-weight:900;color:#fff;background:#f037a5;padding:2px 6px;border-radius:6px;white-space:nowrap}
 .lol{position:absolute;z-index:7;font-size:clamp(28px,3.4vw,46px);pointer-events:none;animation:lol 1.7s ease-out forwards;opacity:0}
 @keyframes lol{0%{opacity:0;transform:scale(.2) rotate(-20deg)}20%{opacity:1;transform:scale(1.2) rotate(8deg)}100%{opacity:0;transform:translateY(-70px) scale(1) rotate(-6deg)}}
+/* trench twin */
+.tww2{display:flex;align-items:center;gap:10px}
+.twc{width:clamp(170px,15vw,220px);background:#fff;color:#0e0e10;border-radius:24px;padding:16px;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:4px}
+.twc.them{background:#0e0e10;color:#fff}.twc small{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.twav{width:72px;height:72px;border-radius:18px;overflow:hidden;margin:6px 0}.twav svg{width:100%;height:100%;display:block}
+.tww{font-family:var(--disp);font-weight:900;font-size:18px}.twp{font-family:var(--disp);font-weight:900;font-size:clamp(26px,2.4vw,34px)}.twp.g{color:#169c46}.twp.r{color:#d6203f}.twc.them .twp.g{color:#1ed760}.twc.them .twp.r{color:#ff4f6d}
+.tws{display:flex;gap:10px;font-size:12px;opacity:.75}.tws b{font-weight:900}
+.twclub{font-size:11px;font-weight:800;background:#cdf564;color:#0e0e10;border-radius:999px;padding:3px 9px;margin-top:4px}.twtop{font-size:11px;opacity:.6}
+.twlink2{font-family:var(--disp);font-weight:900;font-size:40px;color:#fff}
+.twlink{display:inline-block;background:#0e0e10;color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px;width:max-content}
+@media (max-width:900px){.twc{width:42vw;padding:12px}.twav{width:52px;height:52px}.twlink2{font-size:26px}.twclub,.twtop{display:none}}
 /* KOL caller card */
 .kcard{width:min(420px,100%);background:#0e0e10;color:#fff;border-radius:28px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
 .kav{position:relative;width:100%;aspect-ratio:1.8;border-radius:18px;overflow:hidden;background:#222}.kav .avatar{width:100%;height:100%;border-radius:0;border:0;font-size:90px;font-family:var(--disp);font-weight:900;background:linear-gradient(135deg,#f037a5,#8d67ab);color:#fff;display:flex;align-items:center;justify-content:center}.kav .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}.vsa .avatar{background:linear-gradient(135deg,#cdf564,#1ed760);color:#0e0e10;font-family:var(--disp);font-weight:900;font-size:36px;display:flex;align-items:center;justify-content:center}
@@ -1185,6 +1218,16 @@ function buildSlides(d,kols){
     ),"Their realized PnL on those coins vs yours. Overlap isn't proof of intent — it's just the chart.");}
   else if(d.live)add('var(--paper)',one(`<span class="lab a">Exit liquidity check</span><h2 class="h h1">${W('No KOL dumped on you this year.',.1)}</h2><p class="quip a" style="--d:1s;margin-inline:auto">either you're careful, or you fucked yourself without any help. impressive either way.</p>`));
 
+  if(d.twin&&d.stats){const t=d.twin,me=d.stats,same=Math.sign(t.pnl)===Math.sign(me.totalPnl);
+    const tc=(lab,w,pnl,coins,wr,club,top,dl,r,cls)=>`<div class="twc ${cls} pop" style="--d:${dl}s;--r:${r}deg"><small>${lab}</small><div class="twav">${idicon(w)}</div><b class="tww">${esc(short(w))}</b><div class="twp ${pnl>=0?'g':'r'}">${usd(pnl,{sign:true})}</div><div class="tws"><span><b>${num(coins)}</b> coins</span>${wr!=null?`<span><b>${wr}%</b> hit</span>`:''}</div>${club?`<div class="twclub">${esc(club)}</div>`:''}${top?`<div class="twtop">lived on $${esc(top)}</div>`:''}</div>`;
+    add('var(--purple)',grid(
+      L(`<span class="lab a">Your trench twin</span>`,`<h2 class="h h1">${W(same?'You have a *trench twin.*':'Your twin is *your opposite.*',.1)}</h2>`,
+        `<p class="p a" style="--d:.9s">Out of every wallet checked on Trenched, this one landed closest to you: ${usd(t.pnl,{sign:true})} vs your ${usd(me.totalPnl,{sign:true})}.</p>`,
+        `<p class="quip a" style="--d:1.2s">${me.totalPnl<0?"misery loves company. go console each other.":"two degens, one braincell. split it evenly."}</p>`,
+        `<a class="twlink a" style="--d:1.5s" href="/?wallet=${esc(t.wallet)}" target="_blank" rel="noopener">See their Wrapped →</a>`),
+      R(`<div class="tww2">${tc('You',d.wallet,me.totalPnl,me.tokens,me.winRate,club(d)[0],d.mostTraded&&d.mostTraded[0]&&d.mostTraded[0].symbol,.3,-4,'me')}<div class="twlink2 pop" style="--d:1s;--r:0deg">≈</div>${tc('Your twin',t.wallet,t.pnl,t.tokens,t.winRate,t.club,t.top,.6,4,'them')}</div>`)
+    ),'Matched by closest 2026 PnL and coin count among wallets that have been checked on Trenched. Wallet addresses are public on-chain.');}
+
   if(d.months&&d.months.some(Boolean)){const mx=Math.max(...d.months),hot=d.months.indexOf(mx),hr=d.hours?d.hours.indexOf(Math.max(...d.hours)):null;
     const hl=hr==null?'':`${((hr+11)%12)+1}${hr<12?'am':'pm'} UTC`;
     add('var(--blue)',grid(
@@ -1222,7 +1265,7 @@ function show(data,kols){
   current=data;slides=buildSlides(data,kols);cur=0;
   $('#bars').innerHTML=slides.map(()=>'<i><b></b></i>').join('');
   $('#demoFlag').innerHTML=data.demo?'<div class="demo-flag">Demo wallet</div>':'';
-  $('#landing').style.display='none';$('#loading').style.display='none';$('#story').style.display='block';
+  $('#landing').style.display='none';$('#wall').style.display='none';$('#loading').style.display='none';$('#story').style.display='block';
   document.body.style.overflow='hidden';render(true);
 }
 function render(first){
@@ -1249,7 +1292,7 @@ function tick(){cancelAnimationFrame(raf);startAt=performance.now()-elapsed;cons
     if(elapsed>=D){if(cur<slides.length-1){lastPt=[85,50];cur++;render();}return;}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);}
 function go(dir,pt){const n=cur+dir;if(n<0||n>=slides.length)return;lastPt=pt||[dir>0?90:10,50];cur=n;render();}
 function setPaused(p){paused=p;$('#pauseBtn').innerHTML=p?'<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>';$('#pauseBtn').setAttribute('aria-label',p?'Play':'Pause');if(!p)tick();}
-function restart(){cancelAnimationFrame(raf);$('#story').style.display='none';$('#landing').style.display='flex';document.body.style.overflow='';$('#host').innerHTML='';}
+function restart(){cancelAnimationFrame(raf);$('#story').style.display='none';$('#landing').style.display='flex';$('#wall').style.display='';loadWall();document.body.style.overflow='';$('#host').innerHTML='';}
 
 let downAt=0;
 $('#host').addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input'))return;downAt=Date.now();paused=true;});
@@ -1450,13 +1493,23 @@ try{$('#lcard').innerHTML=TrenchedCard.svg({w:'7xKp…Q2vR',p:-18427,n:412,r:32,
     setTimeout(()=>{typing.replaceWith(bubble(row));i++;$('#tgSub').textContent='1,337 members, 69 online';
       while(body.children.length>9)body.firstChild.remove();setTimeout(step,RM?1500:900+Math.random()*700);},RM?100:700+Math.min(1200,row[1].length*18));}
   step();})();
+// Minted wall
+let wallData=null,wallK='top';
+function drawWall(){const row=$('#wlRow');if(!row)return;const list=wallData?wallData[wallK]||[]:[];
+  if(!list.length){row.innerHTML=Array.from({length:5},(_,i)=>`<div class="wl-empty"><div class="wl-img">${i===0?(window.TRENCHED_API===null?'Minted cards show up here on the live site.':'No cards minted yet. Unwrap your wallet and be the first.'):''}</div></div>`).join('');return;}
+  row.innerHTML=list.map((e,i)=>`<a class="wl-c" style="animation-delay:${i*.05}s" href="/?wallet=${esc(e.wallet)}"><div class="wl-img">${e.png?`<img src="${esc((TRENCHED_API||'')+e.png)}" alt="" loading="lazy">`:''}<span class="wl-rank">#${i+1}</span></div><div class="wl-meta"><b>${esc(short(e.wallet))}</b><span class="${e.pnl>=0?'g':'r'}">${usd(e.pnl,{sign:true})}</span></div><div class="wl-club">${esc(e.club||'')}</div></a>`).join('');}
+function loadWall(){if(window.TRENCHED_API===null){drawWall();return;}
+  fetch(`${TRENCHED_API||''}/api/minted`).then(r=>r.json()).then(j=>{wallData=j;$('#wlStats').textContent=`${num(j.checked||0)} wallets unwrapped · ${num(j.count||0)} cards minted on-chain.`;drawWall();}).catch(()=>drawWall());}
+document.querySelectorAll('#wlTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#wlTabs button').forEach(x=>x.classList.toggle('on',x===b));wallK=b.dataset.k;drawWall();});
+loadWall();
+
 // $TRENCHED contract address slot (set TRENCHED_CA on the server)
 const TCA=window.TRENCHED_CA||'',TTK=window.TRENCHED_TICKER||'$TRENCHED';
 function caHtml(){return `<div class="ca"><span class="ca-t">${esc(TTK)}</span>${TCA?`<code>${esc(TCA.slice(0,6)+'…'+TCA.slice(-6))}</code><button type="button" class="ca-c" data-ca="1">Copy CA</button><a class="ca-l" href="https://pump.fun/coin/${encodeURIComponent(TCA)}" target="_blank" rel="noopener">pump.fun ↗</a>`:'<code>CA coming soon</code>'}</div>`;}
 $('#caSlot').innerHTML=caHtml();
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]');if(!b)return;e.stopPropagation();
   try{await navigator.clipboard.writeText(TCA);b.textContent='Copied ✓';}catch(err){b.textContent=TCA;}setTimeout(()=>b.textContent='Copy CA',1600);},true);
-$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:150,fs:'clamp(22px,2.4vw,34px)'}).replace('class="mq','style="position:relative;left:0;right:0" class="mq');
+$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:420,fs:'clamp(22px,2.4vw,34px)'}).replace('class="mq','style="position:relative;left:0;right:0" class="mq');
 const MSGS=['counting your rugs…','asking the KOLs what they did…','calculating cope…','finding your worst entry…','checking who sold to you…','measuring the fumbles…','rendering your receipt…'];
 const STEPS=['Pulling every 2026 trade','Scoring wins, Ls and bags','Finding your fumbles','Checking KOL wallets','Minting your card'];
 function loader(w){
