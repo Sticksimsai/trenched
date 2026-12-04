@@ -309,7 +309,7 @@ button,input{font:inherit;color:inherit}
 /* marquee */
 .mq{position:absolute;left:-10%;right:-10%;z-index:3;transform:rotate(var(--rot,-3deg));pointer-events:none;overflow:hidden}
 .mq .mqi{display:flex;width:max-content;animation:mq var(--sp,22s) linear infinite}
-.mq .mqi span{font-family:var(--disp);font-weight:900;font-variation-settings:'wdth' 120;font-size:var(--fs,clamp(40px,6vw,88px));line-height:1;padding:.12em .3em;white-space:nowrap}
+.mq .mqi span{font-family:var(--disp);font-weight:900;font-variation-settings:'wdth' 120;font-size:var(--fs,clamp(30px,4.4vw,64px));line-height:1;padding:.12em .3em;white-space:nowrap}
 .mq.rev .mqi{animation-direction:reverse}
 .mq.outline span{color:transparent;-webkit-text-stroke:2px currentColor}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -835,7 +835,7 @@ const handle=k=>k.twitter?'@'+k.twitter:k.name;
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const MQ=(text,{top,bottom,rot=-3,sp=22,bg='#0e0e10',fg='#fff',band=true,outline=false,rev=false,fs}={})=>{
   const span=`<span>${esc(text)}</span>`.repeat(6);
-  return `<div class="mq ${band?'mqband':''} ${outline?'outline':''} ${rev?'rev':''}" style="${top!=null?`top:${top};`:''}${bottom!=null?`bottom:${bottom};`:''}--rot:${rot}deg;--sp:${sp}s;--bg:${bg};--fg:${fg};color:${fg};${fs?`--fs:${fs};`:''}"><div class="mqi">${span}${span}</div></div>`;};
+  return `<div class="mq ${band?'mqband':''} ${outline?'outline':''} ${rev?'rev':''}" style="${top!=null?`top:${top};`:''}${bottom!=null?`bottom:${bottom};`:''}--rot:${rot}deg;--sp:${sp*2.5}s;--bg:${bg};--fg:${fg};color:${fg};${fs?`--fs:${fs};`:''}"><div class="mqi">${span}${span}</div></div>`;};
 const SHAPES={
   star:c=>`<svg viewBox="0 0 100 100"><path fill="${c}" d="M50 0l9 30 31-12-18 27 28 15-31 4 4 32-23-22-23 22 4-32L0 60l28-15L10 18l31 12z"/></svg>`,
   flower:c=>`<svg viewBox="0 0 100 100"><g fill="${c}">${[0,60,120,180,240,300].map(a=>`<ellipse cx="50" cy="24" rx="16" ry="24" transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="16"/></g></svg>`,
@@ -906,10 +906,10 @@ function buildSlides(d,kols){
 
   // A0 — intro
   add('var(--ink)',grid(
-    L(`<span class="lab a">Side A · the trenches, 2026</span>`,`<h2 class="h h1" style="color:#fff">${W('This year was a *fucking warzone.*',.15)}</h2>`,
+    L(`<span class="lab a">Side A · the trenches, 2026</span>`,`<h2 class="h h1" style="color:#fff;font-size:clamp(38px,min(5.1vw,10vh),74px)">${W('This year was *a fucking warzone.*',.15)}</h2>`,
       `<p class="quip a" style="--d:1.1s;color:#fff">drains, rugs, exposés, KOL beef and one guy who held a coin for 7 seconds and made $10M. let's go.</p>`),
-    R(`<div class="mega st" style="--d:.3s;color:#cdf564;font-size:clamp(110px,min(17vw,30vh),270px)">2026</div>`+PA+SH('star','#f037a5','width:110px;height:110px;top:4%;right:6%',{z:50}))
-  )+MQ('rugged ✶ drained ✶ exposed ✶ beefing ✶ cooked ✶',{bottom:'6%',rot:-3,bg:'#cdf564',fg:'#0e0e10',sp:24}));
+    R(`<div class="mega st" style="--d:.3s;color:#cdf564;font-size:clamp(80px,min(10.5vw,22vh),160px)">2026</div>`+PA+SH('star','#f037a5','width:110px;height:110px;top:4%;right:6%',{z:50}))
+  )+MQ('rugged ✶ drained ✶ exposed ✶ beefing ✶ cooked ✶',{bottom:'5%',rot:-3,bg:'#cdf564',fg:'#0e0e10',sp:24,fs:'clamp(28px,3.4vw,52px)'}));
 
   // A1 — the market
   const crash=[100,104,101,96,98,91,86,90,82,77,80,71,66,69,60,57,55,58,52,51.6];const cm=104;
@@ -1518,7 +1518,7 @@ function caHtml(){return `<div class="ca"><span class="ca-t">${esc(TTK)}</span>$
 $('#caSlot').innerHTML=caHtml();
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]');if(!b)return;e.stopPropagation();
   try{await navigator.clipboard.writeText(TCA);b.textContent='Copied ✓';}catch(err){b.textContent=TCA;}setTimeout(()=>b.textContent='Copy CA',1600);},true);
-$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:260,fs:'clamp(24px,2.6vw,38px)'});
+$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:104,fs:'clamp(24px,2.6vw,38px)'});
 const MSGS=['counting your rugs…','asking the KOLs what they did…','calculating cope…','finding your worst entry…','checking who sold to you…','measuring the fumbles…','rendering your receipt…'];
 const STEPS=['Pulling every 2026 trade','Scoring wins, Ls and bags','Finding your fumbles','Checking KOL wallets','Minting your card'];
 function loader(w){
