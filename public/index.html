@@ -742,6 +742,17 @@ button,input{font:inherit;color:inherit}
 .nft-back{transform:rotateY(180deg);background:radial-gradient(circle at 30% 20%,#cdf564,transparent 45%),radial-gradient(circle at 80% 80%,#509bf5,transparent 50%),#f037a5;display:flex;align-items:center;justify-content:center}
 .nft-back b{font-family:var(--disp);font-weight:900;font-size:clamp(40px,5vw,72px);color:#0e0e10;transform:rotate(-8deg);text-align:center;line-height:.85}
 .shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(205,245,100,.35) 50%,rgba(240,55,165,.35) 55%,transparent 70%);background-size:250% 250%;background-position:var(--sx,50%) var(--sy,50%)}
+.msteps[hidden],.mdone[hidden]{display:none!important}
+.msteps{list-style:none;display:flex;flex-direction:column;gap:6px;background:rgba(14,14,16,.88);color:#fff;border-radius:18px;padding:12px 14px;max-width:420px}
+.msteps li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;opacity:.45;transition:opacity .2s}
+.msteps li i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);flex:none;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+.msteps li.on{opacity:1}.msteps li.on i{border-color:#cdf564 #cdf564 transparent transparent;animation:spin .8s linear infinite}
+.msteps li.ok{opacity:.9}.msteps li.ok i{background:#1ed760;border-color:#1ed760}.msteps li.ok i::after{content:'✓';color:#0e0e10;font-weight:900}
+.msteps li.bad{opacity:1;color:#ff8a9e}.msteps li.bad i{background:#ff4f6d;border-color:#ff4f6d}.msteps li.bad i::after{content:'!';color:#fff;font-weight:900}
+.mdone{background:#0e0e10;color:#fff;border-radius:20px;padding:16px;max-width:460px;animation:pop .6s var(--spring) both}
+.mdh b{display:block;font-family:var(--disp);font-weight:900;font-size:26px;color:#cdf564}.mdh span{font-size:14px;opacity:.8}
+.mdb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}.mdb .btn:first-child{background:#cdf564;color:#0e0e10}.mdb .btn{min-height:42px;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
+.mdone small{font-size:12px;opacity:.6}.mdone small a{color:inherit}
 .mintmsg{font-weight:700;min-height:1.4em;max-width:44ch}
 .mintmsg a{color:inherit}
 .btn[disabled]{opacity:.55;cursor:progress}
@@ -1250,8 +1261,10 @@ function buildSlides(d,kols){
   add('var(--pink)',`<div class="c nftc">
     <div class="L stack"><span class="lab a">Your 2026, minted</span><h2 class="h h1">${W("That's a *wrap.*",.3)}</h2>
       <p class="p a" style="--d:.8s">Your year as a one-of-one collectible card. Only ${esc(short(d.wallet))} can mint it — one card per wallet, about 0.004 SOL in network rent.</p>
-      <div class="chips a" style="--d:1.1s;gap:12px"><button class="btn" data-act="mint">${d.minted?'Minted ✓':'Mint as NFT'}</button>${d.card?`<a class="btn alt" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(d.card.png)}" download="trenched-26.png">Download</a>`:''}<button class="btn alt" data-act="x">Post on X</button><button class="btn alt" data-act="again">Another wallet</button></div>
+      <div class="chips a" style="--d:1.1s;gap:12px"><button class="btn" data-act="mint">${d.minted?'Minted ✓':'Mint as NFT'}</button><button class="btn alt" data-act="dl">Download image</button><button class="btn alt" data-act="x">Post on X</button><button class="btn alt" data-act="again">Another wallet</button></div>
       <div class="a" style="--d:1.3s">${caHtml()}</div>
+      <ol class="msteps" id="mSteps" hidden>${MSTEPS.map((t,i)=>`<li data-i="${i}"><i></i><span>${t}</span></li>`).join('')}</ol>
+      <div class="mdone" id="mDone" hidden></div>
       <div class="mintmsg a" style="--d:1.2s" id="mintMsg">${d.minted?`Already minted · <a href="https://solscan.io/token/${esc(d.minted.asset)}" target="_blank" rel="noopener">view on Solscan</a>`:d.demo?'Demo wallet — unwrap your own wallet to mint.':''}</div></div>
     <div class="R nftw"><div class="nft3d" id="nft3d"><div class="nft-in"><div class="nft-face nft-back"><b>TRENCHED<br>'26</b></div><div class="nft-face nft-front">${TrenchedCard.svg(cd)}<div class="shine"></div></div></div></div></div>
   </div>`,'',{dur:600000,nft:true});
@@ -1303,7 +1316,7 @@ let downAt=0;
 $('#host').addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input'))return;downAt=Date.now();paused=true;});
 $('#host').addEventListener('pointerup',e=>{if(e.target.closest('button,a,input'))return;const held=Date.now()-downAt>350;paused=false;if(held){tick();return;}
   const x=e.clientX/innerWidth*100,y=e.clientY/innerHeight*100;go(x<30?-1:1,[x,y]);});
-$('#host').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='mint')mintCard(b);else if(a==='x')shareX();else restart();});
+$('#host').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='mint')mintCard(b);else if(a==='x')shareX();else if(a==='dl')downloadCard(b);else if(a==='again')restart();});
 $('#prevBtn').onclick=()=>go(-1);$('#nextBtn').onclick=()=>go(1);
 $('#pauseBtn').onclick=()=>setPaused(!paused);$('#closeBtn').onclick=restart;
 document.addEventListener('keydown',e=>{if($('#story').style.display!=='block')return;
@@ -1414,32 +1427,53 @@ const b64ToBytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const bytesToB64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
 function provider(){const w=window;return (w.phantom&&w.phantom.solana&&w.phantom.solana.isPhantom&&w.phantom.solana)||(w.solflare&&w.solflare.isSolflare&&w.solflare)||(w.backpack&&(w.backpack.solana||w.backpack))||(w.solana)||null;}
 async function postJSON(u,b){const r=await fetch(`${TRENCHED_API||''}${u}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Request failed'),j);return j;}
+const MSTEPS=['Connect your wallet','Check it’s your wallet','Build your card','Approve in your wallet','Mint on Solana'];
+function stepUI(){const box=$('#mSteps');if(!box)return {set(){},fail(){}};box.hidden=false;const li=[...box.children];
+  return {set(n){li.forEach((x,i)=>{x.className=i<n?'ok':i===n?'on':'';});},
+          fail(n){li.forEach((x,i)=>{x.className=i<n?'ok':i===n?'bad':'';});}};}
+async function downloadCard(btn){const d=current;if(!d)return;const name=`trenched-26-${(d.wallet||'card').slice(0,6)}.png`;
+  const save=blob=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);};
+  const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Preparing…';}
+  try{
+    if(d.card&&window.TRENCHED_API!==null){const r=await fetch(`${TRENCHED_API||''}${d.card.png}`);if(!r.ok)throw 0;save(await r.blob());}
+    else{const svg=TrenchedCard.svg(TrenchedCard.cardData(d));const img=new Image();const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+      await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=u;});const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(img,0,0,1080,1350);URL.revokeObjectURL(u);
+      await new Promise(ok=>c.toBlob(b=>{save(b);ok();},'image/png'));}
+    if(btn)btn.textContent='Saved ✓';
+  }catch(e){if(btn)btn.textContent='Download failed';}
+  finally{if(btn){btn.disabled=false;setTimeout(()=>{btn.textContent=old;},2200);}}}
+function mintDone(r){const box=$('#mDone');if(!box)return;$('#mSteps').hidden=true;box.hidden=false;const row=box.parentNode.querySelector('.chips');if(row)row.style.display='none';
+  box.innerHTML=`<div class="mdh"><b>Minted ✓</b><span>Your card is in your wallet. It may take a minute to show in Phantom/Solflare.</span></div>
+    <div class="mdb"><button class="btn" data-act="dl">Download image</button><a class="btn alt" href="https://solscan.io/token/${esc(r.asset)}" target="_blank" rel="noopener">View on Solscan</a><button class="btn alt" data-act="x">Post on X</button></div>
+    ${r.signature?`<small>tx <a href="https://solscan.io/tx/${esc(r.signature)}" target="_blank" rel="noopener">${esc(short(r.signature))}</a></small>`:''}`;
+  const sl=box.closest('.slide');if(sl&&typeof confetti==='function'){const cv=document.createElement('canvas');cv.className='confetti';sl.appendChild(cv);try{confetti(cv)}catch(e){}}}
 async function mintCard(btn){
   const msg=t=>{const m=$('#mintMsg');if(m)m.innerHTML=t;};
   if(current.demo)return msg('Demo wallet — unwrap your own wallet to mint.');
-  if(current.minted)return msg(`Already minted · <a href="https://solscan.io/token/${esc(current.minted.asset)}" target="_blank" rel="noopener">view on Solscan</a>`);
+  if(current.minted)return mintDone(current.minted);
   if(window.TRENCHED_API===null)return msg('Minting works on the live site.');
   const prov=provider();
-  if(!prov)return msg('No Solana wallet found. Open this page in Phantom, Solflare or Backpack to mint.');
+  if(!prov)return msg('No Solana wallet found. Open this page in Phantom, Solflare or Backpack (or install the extension) to mint.');
   if(!window.solanaWeb3)return msg('Still loading — try again in a second.');
-  setPaused(true);btn.disabled=true;
+  setPaused(true);btn.disabled=true;msg('');const st=stepUI();let at=0;try{$('#mSteps').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
   try{
-    msg('Connecting wallet…');
+    st.set(at=0);
     const res=await prov.connect();const pk=((res&&res.publicKey)||prov.publicKey).toString();
-    if(pk!==current.wallet){msg(`Connected ${esc(short(pk))}. Only ${esc(short(current.wallet))} can mint this card — switch accounts and try again.`);return;}
-    msg('Preparing your card…');
+    st.set(at=1);
+    if(pk!==current.wallet){st.fail(1);msg(`You connected ${esc(short(pk))}, but this card belongs to ${esc(short(current.wallet))}. Switch to that account in your wallet and press mint again.`);return;}
+    st.set(at=2);
     const b=await postJSON('/api/mint/build',{wallet:pk});
     const tx=solanaWeb3.VersionedTransaction.deserialize(b64ToBytes(b.tx));
-    msg('Approve the mint in your wallet…');
+    st.set(at=3);msg('Check your wallet pop-up: it costs about 0.004 SOL in network rent.');
     const signed=await prov.signTransaction(tx);
-    msg('Minting… this takes a few seconds.');
+    st.set(at=4);msg('Sending to Solana — usually 5–20 seconds…');
     const r=await postJSON('/api/mint/send',{asset:b.asset,tx:bytesToB64(signed.serialize())});
-    current.minted=r;btn.textContent='Minted ✓';
-    msg(`Minted ✓ · <a href="https://solscan.io/token/${esc(r.asset)}" target="_blank" rel="noopener">view your card</a> · <a href="https://solscan.io/tx/${esc(r.signature)}" target="_blank" rel="noopener">tx</a>`);
+    st.set(5);msg('');current.minted=r;btn.textContent='Minted ✓';mintDone(r);
     const c=$('#nft3d');if(c){c.animate([{transform:c.style.transform+' scale(1)'},{transform:c.style.transform+' scale(1.06)'},{transform:c.style.transform+' scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.6,.4,1)'});}
   }catch(e){
-    if(e&&e.asset)current.minted={asset:e.asset,signature:e.signature};
-    msg(esc(/reject|cancel|denied/i.test(e.message||'')?'Mint cancelled.':(e.message||'Mint failed.'))+(e.asset?` · <a href="https://solscan.io/token/${esc(e.asset)}" target="_blank" rel="noopener">view</a>`:''));
+    st.fail(at);
+    if(e&&e.asset){current.minted={asset:e.asset,signature:e.signature};return mintDone(current.minted);}
+    msg(esc(/reject|cancel|denied/i.test(e.message||'')?'You cancelled in your wallet. Press mint to try again.':(e.message||'Mint failed.')));
   }finally{btn.disabled=false;}
 }
 
