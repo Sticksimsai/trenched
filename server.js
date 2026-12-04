@@ -132,6 +132,12 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'video/mp4', 'cache-control': 'public, max-age=604800', 'content-length': fs.statSync(f).size, 'accept-ranges': 'bytes' });
       return fs.createReadStream(f).pipe(res);
     }
+    const mk = p.match(/^\/market\/([a-z0-9\-]+\.jpg)$/);
+    if (mk) {
+      const f = path.join(__dirname, 'public', 'market', mk[1]);
+      if (!fs.existsSync(f)) return send(res, 404, 'not found', 'text/plain');
+      return send(res, 200, fs.readFileSync(f), 'image/jpeg', { 'cache-control': 'public, max-age=604800' });
+    }
     if (p === '/card.js') return send(res, 200, fs.readFileSync(CARD_JS, 'utf8'), 'application/javascript; charset=utf-8', { 'cache-control': 'public, max-age=300' });
 
     if (p === '/api/kols') {
