@@ -1,6 +1,9 @@
 // Trenched '26 — Node server.
 // Env: SOLANATRACKER_API_KEY (live data), SOLANA_RPC_URL (minting; defaults to public mainnet RPC),
 //      PUBLIC_URL (base URL baked into NFT metadata — set this to your final domain), PORT.
+// If the host didn't run `npm ci` during build, install once at boot.
+try { require.resolve('@metaplex-foundation/mpl-core'); require.resolve('@resvg/resvg-js'); }
+catch (e) { console.log('[boot] installing dependencies…'); require('child_process').execSync('npm ci --omit=dev --no-audit --no-fund', { stdio: 'inherit', cwd: __dirname }); }
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
