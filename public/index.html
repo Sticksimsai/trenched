@@ -166,7 +166,7 @@ button,input{font:inherit;color:inherit}
 .quip{font-family:var(--disp);font-style:italic;font-weight:500;font-variation-settings:'wdth' 92;font-size:clamp(20px,2vw,30px);line-height:1.15;max-width:32ch}
 .p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:46ch}
 .stack>*+*{margin-top:clamp(12px,2vh,22px)}
-.hl{display:inline-block;padding:0 .18em .04em;border-radius:.18em;background:var(--acc,#cdf564);color:var(--ink)}
+.hl{white-space:nowrap;display:inline-block;padding:0 .18em .04em;border-radius:.18em;background:var(--acc,#cdf564);color:var(--ink)}
 .green{color:#0b7a3b}.red{color:#c4001a}
 .dk .green{color:#5dffa1}.dk .red{color:#ff6b7d}
 /* word reveal */
@@ -610,7 +610,8 @@ const DUR=9000,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function fluid(bg){const p=(PAL[bg]||PAL['var(--pink)']).c;return `<div class="fluid" style="background:${p[0]}"><i style="background:${p[1]}"></i><i style="background:${p[2]}"></i><i style="background:${p[3]}"></i><i style="background:${p[1]}"></i></div><div class="noise"></div>`;}
 function counts(root){root.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,f=el.dataset.fmt;if(RM){el.textContent=F(to,f);return;}
   const t0=performance.now()+(+el.dataset.d||0)*1000,D=1500;el.textContent=F(0,f);
-  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D)),e=k>=1?1:1-Math.pow(2,-10*k);el.textContent=F(to*e,f);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);});}
+  let done=false;const step=t=>{if(done)return;const k=Math.min(1,Math.max(0,(t-t0)/D)),e=k>=1?1:1-Math.pow(2,-10*k);el.textContent=F(to*e,f);if(k<1)requestAnimationFrame(step);else done=true};requestAnimationFrame(step);
+  setTimeout(()=>{done=true;el.textContent=F(to,f)},(+el.dataset.d||0)*1000+D+150);});}
 function show(data,kols){
   current=data;slides=buildSlides(data,kols);cur=0;
   $('#bars').innerHTML=slides.map(()=>'<i><b></b></i>').join('');
