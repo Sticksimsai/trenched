@@ -19,6 +19,13 @@ Caveats: PnL for coins first bought in 2025 includes their 2025 PnL. "Dumped on 
 ## NFT card
 The end card is a Metaplex Core NFT. `/api/mint/build` builds the mint with the holder's wallet as payer + owner (only the wrapped wallet can mint, ~0.004 SOL rent); the wallet signs first, then the server adds the new asset's signature and submits via `SOLANA_RPC_URL`. Image + metadata are served statelessly from `/api/nft/<signed-id>.png|.json` — so set `PUBLIC_URL` to your final domain **before** people mint (it's baked into each NFT's metadata URI). Fonts in `/fonts` are OFL (licences included).
 
+## Share loop
+Share links are `/?wallet=<addr>&c=<signed card id>`. The server renders that wallet's card as a 1200×630 `og:image` (`/api/og/<id>.png`) with `twitter:card=summary_large_image`, statelessly from the signed id, so X's crawler gets it instantly without recomputing the wallet. Plain `/?wallet=` uses the cached result if there is one, else the site-wide `/og.png`.
+
+Env: `TRENCHED_CA` (the $TRENCHED mint; shown on the landing page, end card and share text — leave unset for "CA coming soon"), `TRENCHED_TICKER` (default `$TRENCHED`), `CACHE_DIR` (optional; point at a Render disk such as `/var/data/cache` so wallet results survive deploys).
+
+Caching: wallet results are fresh for 6h and served instantly for up to 7 days while a background refresh runs.
+
 ## Run
 ```
 npm ci

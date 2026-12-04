@@ -12,21 +12,42 @@ const card = require('./lib/card');
 const nft = require('./lib/nft');
 
 const KEY = process.env.SOLANATRACKER_API_KEY || '';
+const CA = (process.env.TRENCHED_CA || '').trim();
+const TICKER = process.env.TRENCHED_TICKER || '$TRENCHED';
+const CACHE_DIR = process.env.CACHE_DIR || ''; // point at a Render disk (e.g. /var/data/cache) to survive deploys
 const PORT = process.env.PORT || 3000;
 const INDEX = path.join(__dirname, 'public', 'index.html');
 const CARD_JS = path.join(__dirname, 'lib', 'card.js');
 
 const cache = new Map();
 const inflight = new Map();
-const TTL_WALLET = 30 * 60e3;
+const TTL_WALLET = 6 * 3600e3;      // fresh for 6h
+const STALE_WALLET = 7 * 86400e3;   // then served instantly while a refresh runs, up to 7 days
 const TTL_KOLS = 6 * 3600e3;
-function cached(key, ttl, fn) {
-  const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < ttl) return Promise.resolve(hit.data);
-  if (inflight.has(key)) return inflight.get(key);
-  const p = fn().then((data) => { cache.set(key, { at: Date.now(), data }); return data; }).finally(() => inflight.delete(key));
-  inflight.set(key, p);
-  return p;
+const MAX_ENTRIES = 5000;
+const diskPath = (key) => CACHE_DIR && path.join(CACHE_DIR, key.replace(/[^A-Za-z0-9]/g, '_') + '.json');
+if (CACHE_DIR) { try { fs.mkdirSync(CACHE_DIR, { recursive: true }); } catch (e) { console.warn('[cache] disk off:', e.message); } }
+function readDisk(key) { const f = diskPath(key); if (!f) return null; try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } }
+function writeDisk(key, v) { const f = diskPath(key); if (!f) return; fs.promises.writeFile(f, JSON.stringify(v)).catch(() => {}); }
+function peek(key) { return cache.get(key) || readDisk(key); }
+function cached(key, ttl, fn, stale = 0) {
+  let hit = cache.get(key);
+  if (!hit) { hit = readDisk(key); if (hit) cache.set(key, hit); }
+  const age = hit ? Date.now() - hit.at : Infinity;
+  const refresh = () => {
+    if (inflight.has(key)) return inflight.get(key);
+    const p = fn().then((data) => {
+      const v = { at: Date.now(), data };
+      cache.delete(key); cache.set(key, v); writeDisk(key, v);
+      if (cache.size > MAX_ENTRIES) cache.delete(cache.keys().next().value);
+      return data;
+    }).finally(() => inflight.delete(key));
+    inflight.set(key, p);
+    return p;
+  };
+  if (hit && age < ttl) return Promise.resolve(hit.data);
+  if (hit && age < ttl + stale) { refresh().catch((e) => console.warn('[cache] refresh', key, e.message)); return Promise.resolve(hit.data); }
+  return refresh();
 }
 
 const hits = new Map();
@@ -50,13 +71,52 @@ const readBody = (req) => new Promise((resolve, reject) => {
 const baseUrl = (req) => process.env.PUBLIC_URL?.replace(/\/$/, '') || `${req.headers['x-forwarded-proto'] || 'https'}://${req.headers.host}`;
 const WALLET_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const ipOf = (req) => (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0];
-const getWrapped = (wallet) => cached('w:' + wallet, TTL_WALLET, () => buildWrapped(KEY, wallet));
+const getWrapped = (wallet) => cached('w:' + wallet, TTL_WALLET, () => buildWrapped(KEY, wallet), STALE_WALLET);
+const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SITE_DESC = 'Paste your Solana wallet. Get your 2026 in the memecoin trenches: PnL, fumbles, the KOL you followed and the one who dumped on you. 18+.';
+function pageHtml(req, url) {
+  const base = baseUrl(req);
+  const wallet = (url.searchParams.get('wallet') || '').trim();
+  let c = null, id = url.searchParams.get('c') || '';
+  if (id) c = nft.decodeId(id);
+  if (!c && WALLET_RE.test(wallet)) {
+    const hit = peek('w:' + wallet);
+    if (hit && hit.data && !hit.data.empty) { c = card.cardData(hit.data); id = nft.encodeId(c); }
+  }
+  const title = c ? `${c.w}'s 2026, Trenched: ${card.usd(c.p, true)} · ${card.CLUBS[c.c].name}` : 'Your 2026, Trenched';
+  const desc = c ? `${c.n.toLocaleString('en-US')} coins aped, ${c.r}% win rate${c.f ? `, fumbled $${c.f}` : ''}${c.x ? `, dumped on by ${c.x}` : ''}. Get yours. ${TICKER}` : SITE_DESC;
+  const img = c ? `${base}/api/og/${id}.png` : `${base}/og.png`;
+  const pageUrl = c && WALLET_RE.test(wallet) ? `${base}/?wallet=${wallet}&c=${id}` : base + '/';
+  const meta = `
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trenched '26">
+<meta property="og:url" content="${esc(pageUrl)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${esc(img)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(img)}">
+<link rel="canonical" href="${esc(pageUrl)}">`;
+  return fs.readFileSync(INDEX, 'utf8')
+    .replace('<!--OG-->', meta)
+    .replace('window.TRENCHED_API = null;', `window.TRENCHED_API = ${KEY ? "''" : 'null'}; window.TRENCHED_CA = ${JSON.stringify(CA)}; window.TRENCHED_TICKER = ${JSON.stringify(TICKER)};`);
+}
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   try {
     if (p === '/api/health') return send(res, 200, { ok: true, live: !!KEY });
+    if (p === '/favicon.svg') return send(res, 200, card.favicon, 'image/svg+xml', { 'cache-control': 'public, max-age=86400' });
+    if (p === '/favicon.ico' || p === '/favicon.png' || p === '/apple-touch-icon.png') return send(res, 200, nft.renderFavicon(p === '/apple-touch-icon.png' ? 180 : 64), 'image/png', { 'cache-control': 'public, max-age=86400' });
+    if (p === '/og.png') return send(res, 200, nft.renderOg(null), 'image/png', { 'cache-control': 'public, max-age=3600' });
+    const og = p.match(/^\/api\/og\/([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)\.png$/);
+    if (og) { const c = nft.decodeId(og[1]); if (!c) return send(res, 404, { error: 'Unknown card' }); return send(res, 200, nft.renderOg(c), 'image/png', { 'cache-control': 'public, max-age=31536000, immutable' }); }
     if (p === '/card.js') return send(res, 200, fs.readFileSync(CARD_JS, 'utf8'), 'application/javascript; charset=utf-8', { 'cache-control': 'public, max-age=300' });
 
     if (p === '/api/kols') {
@@ -73,7 +133,7 @@ http.createServer(async (req, res) => {
       const out = { ...w };
       if (!w.empty) {
         const id = nft.encodeId(card.cardData(w));
-        out.card = { id, png: `/api/nft/${id}.png`, meta: `/api/nft/${id}.json` };
+        out.card = { id, png: `/api/nft/${id}.png`, og: `/api/og/${id}.png`, meta: `/api/nft/${id}.json` };
         const m = nft.minted.get(wallet);
         if (m) out.minted = m;
       }
@@ -116,10 +176,7 @@ http.createServer(async (req, res) => {
       return send(res, 200, await nft.finishMint(asset, tx));
     }
 
-    if (!p.startsWith('/api')) {
-      const html = fs.readFileSync(INDEX, 'utf8').replace('window.TRENCHED_API = null;', `window.TRENCHED_API = ${KEY ? "''" : 'null'};`);
-      return send(res, 200, html, 'text/html; charset=utf-8');
-    }
+    if (!p.startsWith('/api')) return send(res, 200, pageHtml(req, url), 'text/html; charset=utf-8');
     send(res, 404, { error: 'not found' });
   } catch (e) {
     console.error(e);

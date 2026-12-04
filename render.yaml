@@ -13,3 +13,9 @@ services:
         sync: false
       - key: PUBLIC_URL
         sync: false
+      - key: TRENCHED_CA
+        sync: false
+      - key: TRENCHED_TICKER
+        value: $TRENCHED
+      - key: CACHE_DIR
+        sync: false

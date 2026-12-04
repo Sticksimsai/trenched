@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trenched '26 — your year in the memecoin trenches</title>
-<meta name="description" content="Paste your Solana wallet. Get your 2026 in the trenches: PnL, best and worst apes, the KOL you followed and the one who dumped on you.">
-<meta property="og:title" content="Trenched '26">
-<meta property="og:description" content="Your year in the memecoin trenches, wrapped.">
+<title>Your 2026, Trenched</title>
+<meta name="description" content="Paste your Solana wallet. Get your 2026 in the memecoin trenches: PnL, fumbles, the KOL you followed and the one who dumped on you. 18+.">
+<!--OG-->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1e3264">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
@@ -51,6 +54,15 @@ button,input{font:inherit;color:inherit}
 .l-title{font-family:var(--disp);font-weight:900;font-size:clamp(64px,15vw,250px);line-height:.78;letter-spacing:-.03em;margin:22px 0 10px;font-variation-settings:'wdth' 120;display:flex;flex-wrap:wrap}
 .l-title .ch{display:inline-block;transition:font-variation-settings .35s var(--spring),transform .35s var(--spring),color .2s;animation:chIn .9s var(--spring) both;animation-delay:calc(var(--i)*55ms);cursor:default}
 .l-title .ch:hover{font-variation-settings:'wdth' 50;transform:translateY(-6%) rotate(-4deg);color:#cdf564}
+.l-title{flex-direction:column;align-items:flex-start}
+.ca{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;background:rgba(14,14,16,.78);color:#fff;padding:8px 10px 8px 16px;border-radius:999px;font-size:14px}
+.ca-t{font-family:var(--disp);font-weight:900;color:#cdf564;font-size:17px}
+.ca code{font-family:ui-monospace,Menlo,monospace;font-size:13px;opacity:.9}
+.ca-c,.ca-l{border:0;background:#cdf564;color:#0e0e10;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.ca-l{background:rgba(255,255,255,.14);color:#fff}
+.slide .ca{background:#0e0e10}
+.partial{font-size:13px;font-weight:700;opacity:.8}
+.l-pre{display:block;font-size:.42em;line-height:1;letter-spacing:-.01em;margin-bottom:.06em;animation:fadeUp .7s .1s var(--ease) both}
 .l-title .yr{color:#cdf564;margin-left:.12em;text-shadow:0 .06em 0 #0e0e10}
 .l-in{text-shadow:0 2px 30px rgba(0,0,0,.22)}
 @keyframes chIn{0%{opacity:0;transform:translateY(60%) scaleY(1.6);font-variation-settings:'wdth' 50}100%{opacity:1;transform:none;font-variation-settings:'wdth' 120}}
@@ -77,13 +89,14 @@ button,input{font:inherit;color:inherit}
   <div class="noise"></div>
   <div class="l-in">
     <span class="l-tag"><b></b>The memecoin trenches, 2026 edition</span>
-    <h1 class="l-title" id="ltitle" aria-label="Trenched 26"></h1>
+    <h1 class="l-title" id="ltitle" aria-label="Your 2026, Trenched"><span class="l-pre">Your 2026,</span></h1>
     <p class="l-sub">Your year of aping, rugging and getting drained — wrapped, roasted and ready to post. 18+.</p>
     <form class="l-form" id="form" autocomplete="off">
       <input id="wallet" placeholder="Paste a Solana wallet address" spellcheck="false" aria-label="Solana wallet address">
       <button type="submit">Unwrap</button>
     </form>
     <div class="l-err" id="err" role="status"></div>
+    <div id="caSlot" class="a-in"></div>
     <div class="l-row">
       <button class="l-demo" id="demoBtn" type="button">Watch a demo wallet get roasted →</button>
       <span class="l-note">18+ · explicit language. Read-only: no signatures to look. PnL and KOL labels via Solana Tracker. Allegations are reported as allegations. Not financial advice.</span>
@@ -657,7 +670,7 @@ function buildSlides(d,kols){
     L(`<span class="lab a">This year you aped</span>`,`<div class="mega st" style="--d:.2s">${C(s.tokens,'num',.2)}</div>`,`<h2 class="h h2">${W('different coins.',.5)}</h2>`,
       `<div class="chips a" style="--d:.9s"><span class="chip">${C(s.trades,'num',.9)} trades</span><span class="chip">${C(s.buys,'num',.9)} buys</span><span class="chip">${C(s.sells,'num',.9)} sells</span></div>`),
     R(`<div class="box pop" style="--d:1.1s;--r:-3deg;max-width:380px"><div style="font-weight:700;font-size:14px;opacity:.7">Total put in</div><div class="h h1">${C(s.invested,'usd',1.1)}</div><p class="p" style="margin-top:8px">${s.buys>s.sells*1.4?`${num(s.buys-s.sells)} more buys than sells. Some of those coins are still in there. Breathing. Barely.`:'You actually sold things. Rare discipline.'}</p></div>`)
-  ),'Positions with trades in 2026 · Solana Tracker.');
+  ),'Positions with trades in 2026 · Solana Tracker.'+(d.partial?' Big wallet: stats cover your 1,500 most recent coins.':''));
 
   const pos=s.totalPnl>=0;
   add(pos?'var(--green)':'var(--red)',MQ(usd(s.totalPnl,{sign:true})+' ✶ ',{top:'10%',rot:-5,band:false,bg:'transparent',fg:pos?'rgba(14,14,16,.14)':'rgba(255,255,255,.16)',outline:true,sp:28,fs:'clamp(60px,9vw,140px)'})+MQ(usd(s.totalPnl,{sign:true})+' ✶ ',{bottom:'10%',rot:-5,band:false,bg:'transparent',fg:pos?'rgba(14,14,16,.14)':'rgba(255,255,255,.16)',outline:true,sp:32,rev:true,fs:'clamp(60px,9vw,140px)'})+
@@ -767,6 +780,7 @@ function buildSlides(d,kols){
     <div class="L stack"><span class="lab a">Your 2026, minted</span><h2 class="h h1">${W("That's a *wrap.*",.3)}</h2>
       <p class="p a" style="--d:.8s">Your year as a one-of-one collectible card. Only ${esc(short(d.wallet))} can mint it — one card per wallet, about 0.004 SOL in network rent.</p>
       <div class="chips a" style="--d:1.1s;gap:12px"><button class="btn" data-act="mint">${d.minted?'Minted ✓':'Mint as NFT'}</button>${d.card?`<a class="btn alt" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(d.card.png)}" download="trenched-26.png">Download</a>`:''}<button class="btn alt" data-act="x">Post on X</button><button class="btn alt" data-act="again">Another wallet</button></div>
+      <div class="a" style="--d:1.3s">${caHtml()}</div>
       <div class="mintmsg a" style="--d:1.2s" id="mintMsg">${d.minted?`Already minted · <a href="https://solscan.io/token/${esc(d.minted.asset)}" target="_blank" rel="noopener">view on Solscan</a>`:d.demo?'Demo wallet — unwrap your own wallet to mint.':''}</div></div>
     <div class="R nftw"><div class="nft3d" id="nft3d"><div class="nft-in"><div class="nft-face nft-back"><b>TRENCHED<br>'26</b></div><div class="nft-face nft-front">${TrenchedCard.svg(cd)}<div class="shine"></div></div></div></div></div>
   </div>`,'',{dur:600000,nft:true});
@@ -927,12 +941,19 @@ async function mintCard(btn){
 }
 
 function shareX(){const s=current.stats,c=club(current);
-  const txt=`My 2026 in the trenches: ${usd(s.totalPnl,{sign:true})} across ${num(s.tokens)} coins.\nClub: ${c[0]}${current.villain?`\nDumped on by: ${handle(current.villain)}`:''}\n\nTrenched '26 →`;
-  const url='https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(location.origin+(current.demo?'':'/?wallet='+current.wallet));
+  const txt=`My 2026, Trenched: ${usd(s.totalPnl,{sign:true})} across ${num(s.tokens)} coins.\nClub: ${c[0]}${current.villain?`\nDumped on by: ${handle(current.villain)}`:''}\n\nGet yours 👇 ${TTK}${TCA?`\nCA: ${TCA}`:''}`;
+  const link=current.demo?location.origin+'/':`${location.origin}/?wallet=${current.wallet}${current.card?'&c='+current.card.id:''}`;
+  const url='https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(link);
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 
 /* ======================= landing + flow ======================= */
-$('#ltitle').innerHTML='<span style="white-space:nowrap;display:inline-flex">'+[...'Trenched'].map((ch,i)=>`<span class="ch" style="--i:${i}">${ch}</span>`).join('')+'</span>'+`<span class="ch yr" style="--i:9">'26</span>`;
+$('#ltitle').insertAdjacentHTML('beforeend','<span style="white-space:nowrap;display:inline-flex;color:#cdf564;text-shadow:0 .05em 0 #0e0e10">'+[...'Trenched'].map((ch,i)=>`<span class="ch" style="--i:${i+3}">${ch}</span>`).join('')+'</span>');
+// $TRENCHED contract address slot (set TRENCHED_CA on the server)
+const TCA=window.TRENCHED_CA||'',TTK=window.TRENCHED_TICKER||'$TRENCHED';
+function caHtml(){return `<div class="ca"><span class="ca-t">${esc(TTK)}</span>${TCA?`<code>${esc(TCA.slice(0,6)+'…'+TCA.slice(-6))}</code><button type="button" class="ca-c" data-ca="1">Copy CA</button><a class="ca-l" href="https://pump.fun/coin/${encodeURIComponent(TCA)}" target="_blank" rel="noopener">pump.fun ↗</a>`:'<code>CA coming soon</code>'}</div>`;}
+$('#caSlot').innerHTML=caHtml();
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]');if(!b)return;e.stopPropagation();
+  try{await navigator.clipboard.writeText(TCA);b.textContent='Copied ✓';}catch(err){b.textContent=TCA;}setTimeout(()=>b.textContent='Copy CA',1600);},true);
 $('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:40,fs:'clamp(22px,2.4vw,34px)'}).replace('class="mq','style="position:relative;left:0;right:0" class="mq');
 const MSGS=['counting your rugs…','asking the KOLs what they did…','calculating cope…','finding your worst entry…','rewinding your tape…'];
 async function run(w){
@@ -942,7 +963,7 @@ async function run(w){
   try{const [r,k]=await Promise.all([
       fetch(`${TRENCHED_API}/api/wrapped?wallet=${encodeURIComponent(w)}`).then(async x=>{const j=await x.json();if(!x.ok)throw new Error(j.error||'Lookup failed');return j;}),
       kolsCache?Promise.resolve(kolsCache):fetch(`${TRENCHED_API}/api/kols`).then(x=>x.ok?x.json():null).catch(()=>null)]);
-    kolsCache=k;history.replaceState(null,'','?wallet='+encodeURIComponent(w));show(r,k);}
+    kolsCache=k;history.replaceState(null,'','?wallet='+encodeURIComponent(w)+(r&&r.card?'&c='+r.card.id:''));show(r,k);}
   catch(e){$('#loading').style.display='none';$('#err').textContent=e.message;}
   finally{clearInterval(iv);}
 }
