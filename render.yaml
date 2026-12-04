@@ -19,3 +19,7 @@ services:
         value: $TRENCHED
       - key: CACHE_DIR
         sync: false
+      - key: HIGGSFIELD_API_KEY
+        sync: false
+      - key: HF_DAILY_CAP
+        value: "150"

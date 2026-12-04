@@ -26,6 +26,10 @@ Env: `TRENCHED_CA` (the $TRENCHED mint; shown on the landing page, end card and 
 
 Caching: wallet results are fresh for 6h and served instantly for up to 7 days while a background refresh runs.
 
+## AI media (Higgsfield)
+- Shared clips in `public/clips/` were generated once with Seedance 2.5 (AI-generated, labelled on the site).
+- Per-wallet poster: set `HIGGSFIELD_API_KEY` (`<key id>:<key secret>` from console.higgsfield.ai; the API is billed in USD, separate from higgsfield.ai plan credits). Each new wallet triggers one image (`HIGGSFIELD_MODEL`, default `higgsfield-ai/soul/v2/standard`) shown in the trophy frame on the best-coin slide. `HF_DAILY_CAP` (default 150) caps spend per day. Without a key the slide shows the coin logo.
+
 ## Run
 ```
 npm ci

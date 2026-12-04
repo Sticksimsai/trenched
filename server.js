@@ -10,6 +10,7 @@ const path = require('path');
 const { buildWrapped, kolLeaderboard } = require('./lib/wrapped');
 const card = require('./lib/card');
 const nft = require('./lib/nft');
+const art = require('./lib/art');
 
 const KEY = process.env.SOLANATRACKER_API_KEY || '';
 const CA = (process.env.TRENCHED_CA || '').trim();
@@ -117,6 +118,20 @@ http.createServer(async (req, res) => {
     if (p === '/og.png') return send(res, 200, nft.renderOg(null), 'image/png', { 'cache-control': 'public, max-age=3600' });
     const og = p.match(/^\/api\/og\/([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)\.png$/);
     if (og) { const c = nft.decodeId(og[1]); if (!c) return send(res, 404, { error: 'Unknown card' }); return send(res, 200, nft.renderOg(c), 'image/png', { 'cache-control': 'public, max-age=31536000, immutable' }); }
+    if (p === '/api/art') {
+      const wallet = (url.searchParams.get('wallet') || '').trim();
+      if (!WALLET_RE.test(wallet)) return send(res, 400, { error: 'bad wallet' });
+      return send(res, 200, art.status(wallet));
+    }
+    const am = p.match(/^\/api\/art\/([1-9A-HJ-NP-Za-km-z]{32,44})\.img$/);
+    if (am) { const j = art.image(am[1]); if (!j) return send(res, 404, { error: 'not ready' }); return send(res, 200, j.bytes, j.type, { 'cache-control': 'public, max-age=86400' }); }
+    const cm = p.match(/^\/clips\/([a-z0-9\-]+\.mp4)$/);
+    if (cm) {
+      const f = path.join(__dirname, 'public', 'clips', cm[1]);
+      if (!fs.existsSync(f)) return send(res, 404, 'not found', 'text/plain');
+      res.writeHead(200, { 'content-type': 'video/mp4', 'cache-control': 'public, max-age=604800', 'content-length': fs.statSync(f).size, 'accept-ranges': 'bytes' });
+      return fs.createReadStream(f).pipe(res);
+    }
     if (p === '/card.js') return send(res, 200, fs.readFileSync(CARD_JS, 'utf8'), 'application/javascript; charset=utf-8', { 'cache-control': 'public, max-age=300' });
 
     if (p === '/api/kols') {
@@ -134,6 +149,7 @@ http.createServer(async (req, res) => {
       if (!w.empty) {
         const id = nft.encodeId(card.cardData(w));
         out.card = { id, png: `/api/nft/${id}.png`, og: `/api/og/${id}.png`, meta: `/api/nft/${id}.json` };
+        out.art = art.ensure(wallet, w);
         const m = nft.minted.get(wallet);
         if (m) out.minted = m;
       }
