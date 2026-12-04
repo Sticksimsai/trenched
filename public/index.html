@@ -140,17 +140,51 @@ button,input{font:inherit;color:inherit}
 
 <!-- ================= LOADING ================= -->
 <style>
-#loading{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:26px;color:#fff;text-align:center;padding:20px;overflow:hidden}
-#loading .fluid{background:#121212}
-.ld-word{position:relative;z-index:3;font-family:var(--disp);font-weight:900;font-size:clamp(56px,10vw,140px);line-height:.85;animation:breathe 1.6s ease-in-out infinite}
-@keyframes breathe{0%,100%{font-variation-settings:'wdth' 50,'wght' 900}50%{font-variation-settings:'wdth' 150,'wght' 900}}
-#loadmsg{position:relative;z-index:3;font-family:var(--disp);font-style:italic;font-size:22px}
+#loading{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;color:#fff;padding:20px;overflow:hidden;font-family:var(--body)}
+#loading .fluid{background:#0b0b10}
+.ld{position:relative;z-index:3;width:min(100%,980px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.ld-card{background:rgba(14,14,20,.86);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ld-top{display:flex;align-items:center;gap:12px}
+.ld-coin{width:52px;height:52px;border-radius:50%;background:conic-gradient(#cdf564,#f037a5,#509bf5,#cdf564);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:900;color:#0e0e10;font-size:16px;animation:spin 4s linear infinite;flex:none}
+.ld-coin span{width:42px;height:42px;border-radius:50%;background:#cdf564;display:flex;align-items:center;justify-content:center;animation:spin 4s linear infinite reverse}
+.ld-name b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(20px,2.4vw,28px);line-height:1}
+.ld-name small{color:#8b8fa3;font-size:13px}
+.ld-mc{margin-left:auto;text-align:right}.ld-mc small{display:block;color:#8b8fa3;font-size:12px}.ld-mc b{font-family:var(--disp);font-weight:900;font-size:22px;color:#1ed760}
+#ldChart{width:100%;height:clamp(170px,30vh,260px);display:block;margin:14px 0 10px;border-radius:14px;background:linear-gradient(#12121a,#0b0b10)}
+.ld-bond{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:7px}.ld-bond span:last-child{color:#cdf564}
+.ld-bar{height:14px;border-radius:999px;background:#1f2030;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1ed760,#cdf564);box-shadow:0 0 18px #cdf564;transition:width .4s ease}
+.ld-msg{margin-top:12px;font-family:var(--disp);font-style:italic;font-size:clamp(16px,1.6vw,20px);min-height:1.3em}
+.ld-steps{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.ld-step{display:flex;align-items:center;gap:10px;font-size:14px;color:#8b8fa3;transition:color .3s}
+.ld-step i{width:20px;height:20px;border-radius:50%;border:2px solid #3a3b4d;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
+.ld-step.on{color:#fff}.ld-step.on i{border-color:#cdf564;border-top-color:transparent;animation:spin .8s linear infinite}
+.ld-step.ok{color:#fff}.ld-step.ok i{background:#1ed760;border-color:#1ed760;color:#0e0e10;animation:none}
+.ld-feed h4{font-size:12px;color:#8b8fa3;margin-bottom:8px;letter-spacing:.04em}
+.ld-trades{display:flex;flex-direction:column;gap:6px;height:clamp(140px,24vh,210px);overflow:hidden}
+.ld-tr{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;font-size:12.5px;background:#15161f;border-radius:10px;padding:6px 8px;animation:tgIn .3s both}
+.ld-tr .e{font-size:15px}.ld-tr .b{color:#1ed760;font-weight:800}.ld-tr .s{color:#ff4f6d;font-weight:800}
+.ld-grad{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(0) rotate(-8deg);z-index:6;background:#cdf564;color:#0e0e10;font-family:var(--disp);font-weight:900;font-size:clamp(28px,5vw,56px);padding:14px 26px;border-radius:18px;box-shadow:0 0 80px rgba(205,245,100,.7);transition:transform .5s cubic-bezier(.3,1.6,.4,1);white-space:nowrap}
+.ld-grad.on{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}
+@media (max-width:760px){.ld{grid-template-columns:minmax(0,1fr)}.ld-feed{display:none}#ldChart{height:150px}}
 </style>
 <div id="gate"><div class="gbox"><div class="pa" style="position:static;display:inline-block;transform:rotate(-4deg)"><b>PARENTAL</b><span>ADVISORY</span><b>EXPLICIT CONTENT</b></div><h2>18+ only.</h2><p>Swearing, roasting and trench drama. Everything about real people is from public reporting and is labelled as an allegation where it is one.</p><div class="row2"><button class="btn" id="gateYes" style="background:#cdf564;color:#0e0e10">I'm 18+ · let me in</button><a class="btn alt" href="https://www.google.com" style="display:inline-flex;align-items:center;text-decoration:none">Get me out</a></div></div></div>
 <div id="loading">
   <div class="fluid"><i style="--c:#1e3264"></i><i style="--c:#8d67ab"></i><i style="--c:#e8115b"></i><i style="--c:#1e3264"></i></div>
-  <div class="ld-word">Rewinding</div>
-  <div id="loadmsg">pulling every ape, dump and cope from 2026…</div>
+  <div class="ld">
+    <div class="ld-card">
+      <div class="ld-top"><div class="ld-coin"><span>$</span></div><div class="ld-name"><b id="ldTick">$WALLET</b><small id="ldAddr">bonding your 2026…</small></div><div class="ld-mc"><small>market cap</small><b id="ldMc">$4.2K</b></div></div>
+      <canvas id="ldChart"></canvas>
+      <div class="ld-bond"><span>Bonding curve progress</span><span id="ldPct">0%</span></div>
+      <div class="ld-bar"><i id="ldBar"></i></div>
+      <div class="ld-msg" id="loadmsg">pulling every ape, dump and cope from 2026…</div>
+    </div>
+    <div class="ld-card ld-side">
+      <div class="ld-steps" id="ldSteps"></div>
+      <div class="ld-feed"><h4>LIVE TRADES</h4><div class="ld-trades" id="ldTrades"></div></div>
+    </div>
+  </div>
+  <div class="ld-grad" id="ldGrad">🎓 GRADUATED</div>
 </div>
 
 <!-- ================= STORY ================= -->
@@ -1150,17 +1184,47 @@ $('#caSlot').innerHTML=caHtml();
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]');if(!b)return;e.stopPropagation();
   try{await navigator.clipboard.writeText(TCA);b.textContent='Copied ✓';}catch(err){b.textContent=TCA;}setTimeout(()=>b.textContent='Copy CA',1600);},true);
 $('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:150,fs:'clamp(22px,2.4vw,34px)'}).replace('class="mq','style="position:relative;left:0;right:0" class="mq');
-const MSGS=['counting your rugs…','asking the KOLs what they did…','calculating cope…','finding your worst entry…','rewinding your tape…'];
+const MSGS=['counting your rugs…','asking the KOLs what they did…','calculating cope…','finding your worst entry…','checking who sold to you…','measuring the fumbles…','rendering your receipt…'];
+const STEPS=['Pulling every 2026 trade','Scoring wins, Ls and bags','Finding your fumbles','Checking KOL wallets','Minting your card'];
+function loader(w){
+  const L=$('#loading');L.style.display='flex';$('#ldGrad').classList.remove('on');
+  $('#ldTick').textContent='$'+(w?w.slice(0,4).toUpperCase():'DEGEN');$('#ldAddr').textContent=w?short(w)+' · bonding your 2026…':'bonding your 2026…';
+  $('#ldSteps').innerHTML=STEPS.map(t=>`<div class="ld-step"><i></i><span>${t}</span></div>`).join('');$('#ldTrades').innerHTML='';
+  const cv=$('#ldChart'),ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
+  const size=()=>{cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;};size();
+  let p=0,live=true,done=false,t0=performance.now(),price=1,candles=[],mi=0,ti=0;
+  const who=[['🐕','Shiba Calls'],['🦝','raccoon.dev'],['🐹','bagholder_hammy'],['🐸','blue frog #4417'],['🦉','owl.onchain']];
+  function tick(now){if(!live)return;const el=(now-t0)/1000;
+    if(!done)p=95*(1-Math.exp(-el/6));else p=Math.min(100,p+4);
+    $('#ldBar').style.width=p.toFixed(1)+'%';$('#ldPct').textContent=Math.floor(p)+'%';
+    $('#ldMc').textContent='$'+(4.2+p*0.65).toFixed(1)+'K';
+    document.querySelectorAll('.ld-step').forEach((s,i)=>{const at=(i+1)*100/(STEPS.length+.3);s.className='ld-step'+(p>=at||done&&p>=99?' ok':p>=at-100/(STEPS.length+.3)?' on':'');s.querySelector('i').textContent=s.classList.contains('ok')?'✓':'';});
+    if(now-mi>1700){mi=now;$('#loadmsg').textContent=MSGS[Math.floor(now/1700)%MSGS.length];}
+    if(now-ti>650){ti=now;const [e,n]=who[(Math.random()*who.length)|0],buy=Math.random()<.58,amt=(Math.random()*(buy?6:9)+.1).toFixed(2);
+      const r=document.createElement('div');r.className='ld-tr';r.innerHTML=`<span class="e">${e}</span><span>${n}</span><span class="${buy?'b':'s'}">${buy?'BUY':'SELL'} ${amt} SOL</span>`;
+      const box=$('#ldTrades');box.prepend(r);while(box.children.length>8)box.lastChild.remove();
+      price*=buy?1+Math.random()*.09:1-Math.random()*.07;}
+    // candles
+    const W=cv.width,H=cv.height,n=Math.max(14,Math.floor(W/(14*dpr)));
+    if(!candles.length||now-(candles.t||0)>260){candles.t=now;const o=candles.length?candles[candles.length-1].c:1;const c=o*(1+(Math.random()-.42)*.12)*(1+p/4000);candles.push({o,c,h:Math.max(o,c)*(1+Math.random()*.04),l:Math.min(o,c)*(1-Math.random()*.04)});if(candles.length>n)candles.shift();}
+    else{const k=candles[candles.length-1];k.c*=1+(Math.random()-.47)*.012;k.h=Math.max(k.h,k.c);k.l=Math.min(k.l,k.c);}
+    const mx=Math.max(...candles.map(c=>c.h)),mn=Math.min(...candles.map(c=>c.l)),y=v=>H*.08+(1-(v-mn)/((mx-mn)||1))*H*.84,cw=W/Math.max(candles.length,10);
+    ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=dpr;for(let g=1;g<4;g++){ctx.beginPath();ctx.moveTo(0,H*g/4);ctx.lineTo(W,H*g/4);ctx.stroke();}
+    candles.forEach((c,i)=>{const x=i*cw+cw/2,up=c.c>=c.o;ctx.strokeStyle=ctx.fillStyle=up?'#1ed760':'#ff4f6d';ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();const t=y(Math.max(c.o,c.c)),b=y(Math.min(c.o,c.c));ctx.fillRect(x-cw*.32,t,cw*.64,Math.max(2*dpr,b-t));});
+    requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);addEventListener('resize',size);
+  return {finish:()=>new Promise(res=>{done=true;setTimeout(()=>{$('#ldGrad').classList.add('on');setTimeout(()=>{live=false;removeEventListener('resize',size);res();},900);},450);}),
+          stop:()=>{live=false;removeEventListener('resize',size);L.style.display='none';}};
+}
 async function run(w){
   $('#err').textContent='';
-  if(window.TRENCHED_API===null){$('#err').textContent='Live lookups are off on this preview — here’s the demo wallet.';return setTimeout(()=>show(DEMO,null),900);}
-  $('#loading').style.display='flex';let i=0;const iv=setInterval(()=>$('#loadmsg').textContent=MSGS[i++%MSGS.length],1600);
+  if(window.TRENCHED_API===null){const ld=loader(w);await new Promise(r=>setTimeout(r,3500));await ld.finish();return show(DEMO,null);}
+  const ld=loader(w);
   try{const [r,k]=await Promise.all([
       fetch(`${TRENCHED_API}/api/wrapped?wallet=${encodeURIComponent(w)}`).then(async x=>{const j=await x.json();if(!x.ok)throw new Error(j.error||'Lookup failed');return j;}),
       kolsCache?Promise.resolve(kolsCache):fetch(`${TRENCHED_API}/api/kols`).then(x=>x.ok?x.json():null).catch(()=>null)]);
-    kolsCache=k;history.replaceState(null,'','?wallet='+encodeURIComponent(w)+(r&&r.card?'&c='+r.card.id:''));show(r,k);}
-  catch(e){$('#loading').style.display='none';$('#err').textContent=e.message;}
-  finally{clearInterval(iv);}
+    kolsCache=k;history.replaceState(null,'','?wallet='+encodeURIComponent(w)+(r&&r.card?'&c='+r.card.id:''));await ld.finish();show(r,k);}
+  catch(e){ld.stop();$('#err').textContent=e.message;}
 }
 $('#form').addEventListener('submit',e=>{e.preventDefault();const w=$('#wallet').value.trim();
   if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w)){$('#err').textContent="That doesn't look like a Solana address.";return;}run(w);});
