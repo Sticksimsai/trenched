@@ -3,9 +3,13 @@ services:
     name: trenched-26
     runtime: node
     plan: starter
-    buildCommand: "true"
+    buildCommand: npm ci
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
       - key: SOLANATRACKER_API_KEY
+        sync: false
+      - key: SOLANA_RPC_URL
+        sync: false
+      - key: PUBLIC_URL
         sync: false
