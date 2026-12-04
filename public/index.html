@@ -106,6 +106,7 @@ button,input{font:inherit;color:inherit}
 .l-form:focus-within{outline:3px solid #cdf564;outline-offset:3px}
 .l-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px;animation:fadeUp .8s 1s var(--ease) both}
 .l-demo{background:none;border:0;cursor:pointer;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.l-x{display:inline-flex;align-items:center;gap:10px;background:#0e0e10;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px 10px 14px;font-size:15px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s var(--spring)}.l-x:hover{transform:translateY(-2px) scale(1.03)}.l-x svg{width:18px;height:18px}.l-x b{font-weight:900}
 .l-note{font-size:14px;opacity:.8;max-width:56ch;line-height:1.5}
 .l-err{margin-top:14px;font-weight:700;color:#ffd23f;min-height:1.3em}
 .l-mq{position:relative;z-index:2;margin:44px -6vw 0;transform:rotate(-2.5deg)}
@@ -128,6 +129,7 @@ button,input{font:inherit;color:inherit}
     <div class="l-err" id="err" role="status"></div>
     <div id="caSlot" class="a-in"></div>
     <div class="l-row">
+      <a class="l-x" href="https://x.com/wrappedtrenches" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span>Follow <b>@wrappedtrenches</b></span></a>
       <span class="l-note">18+ · explicit language · read-only, no wallet connect · not financial advice</span>
     </div>
   </div>
@@ -1393,7 +1395,7 @@ async function mintCard(btn){
 }
 
 function shareX(){const s=current.stats,c=club(current);
-  const txt=`My 2026, Trenched: ${usd(s.totalPnl,{sign:true})} across ${num(s.tokens)} coins.\nClub: ${c[0]}${current.villain?`\nDumped on by: ${handle(current.villain)}`:''}\n\nGet yours 👇 ${TTK}${TCA?`\nCA: ${TCA}`:''}`;
+  const txt=`My 2026, Trenched: ${usd(s.totalPnl,{sign:true})} across ${num(s.tokens)} coins.\nClub: ${c[0]}${current.villain?`\nDumped on by: ${handle(current.villain)}`:''}\n\nGet yours 👇 ${TTK} via @wrappedtrenches${TCA?`\nCA: ${TCA}`:''}`;
   const link=current.demo?location.origin+'/':`${location.origin}/?wallet=${current.wallet}${current.card?'&c='+current.card.id:''}`;
   const url='https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(link);
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
