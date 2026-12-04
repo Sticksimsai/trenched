@@ -52,14 +52,31 @@ button,input{font:inherit;color:inherit}
 .l-title{overflow-wrap:normal}
 .l-right{position:relative;height:min(78vh,640px);min-height:420px}
 .l-phone{position:absolute;right:4%;top:2%;width:62%;aspect-ratio:9/14;border-radius:34px;overflow:hidden;background:#0e0e10;border:8px solid #0e0e10;box-shadow:0 40px 90px rgba(0,0,0,.4);transform:rotate(6deg);animation:floatA 7s ease-in-out infinite alternate}
-.l-phone video{width:100%;height:100%;object-fit:cover}
-.l-phone span{position:absolute;left:12px;bottom:12px;background:#cdf564;color:#0e0e10;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
-.l-card{position:absolute;left:0;bottom:0;width:58%;aspect-ratio:1080/1350;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45);transform:rotate(-7deg);animation:floatB 6s ease-in-out infinite alternate}
+.tg{display:flex;flex-direction:column;background:#0e1621;font-family:var(--body)}
+.tg-h{display:flex;gap:10px;align-items:center;padding:30px 12px 10px;background:#17212b;color:#fff}
+.tg-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.tg-h b{display:block;font-size:14px}.tg-h small{font-size:11px;color:#7f91a4}
+.tg-pin{background:#17212b;border-top:1px solid #0e1621;color:#cdf564;font-size:11px;font-weight:700;padding:6px 12px}
+.tg-body{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:10px 8px;background:radial-gradient(circle at 30% 20%,#1d2a3a,#0e1621 70%)}
+.tg-m{display:flex;gap:6px;align-items:flex-end;max-width:92%;animation:tgIn .35s cubic-bezier(.2,1.4,.4,1) both}
+.tg-m.me{align-self:flex-end;flex-direction:row-reverse}
+.tg-m .tav{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tg-b{background:#182533;color:#e9eef3;border-radius:14px 14px 14px 4px;padding:6px 9px 5px;font-size:12.5px;line-height:1.3;position:relative}
+.tg-m.me .tg-b{background:#2b5278;border-radius:14px 14px 4px 14px}
+.tg-b b{display:block;font-size:11.5px;margin-bottom:1px}
+.tg-b em{font-style:normal;float:right;font-size:9.5px;color:#7f91a4;margin:5px 0 0 8px}
+.tg-b .re{position:absolute;right:-4px;bottom:-12px;background:#2b5278;border-radius:999px;font-size:11px;padding:1px 6px;animation:tgIn .3s .5s both}
+.tg-st{font-size:44px;line-height:1;padding:2px}
+.tg-t{display:flex;gap:3px;padding:9px 10px}.tg-t i{width:6px;height:6px;border-radius:50%;background:#7f91a4;animation:dotb 1s infinite}.tg-t i:nth-child(2){animation-delay:.15s}.tg-t i:nth-child(3){animation-delay:.3s}
+@keyframes dotb{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes tgIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.tg-in{display:flex;justify-content:space-between;align-items:center;background:#17212b;color:#7f91a4;font-size:12px;padding:10px 14px 14px}.tg-in i{font-style:normal;color:#5ea4e8}
+.l-card{position:absolute;left:-2%;bottom:-2%;width:46%;aspect-ratio:1080/1350;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45);transform:rotate(-7deg);animation:floatB 6s ease-in-out infinite alternate}
 .l-card svg{width:100%;height:100%;display:block}
 .l-card::after{content:"example";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(14,14,16,.7);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
 @keyframes floatA{to{transform:rotate(3deg) translateY(-14px)}}@keyframes floatB{to{transform:rotate(-4deg) translateY(10px)}}
 @media (max-width:1000px){.l-in{grid-template-columns:minmax(0,1fr)}.l-right{height:auto;min-height:0;display:flex;justify-content:center;gap:14px;margin-top:10px}.l-phone,.l-card{position:relative;inset:auto;width:min(42vw,220px)}.l-phone{order:2}}
-@media (max-width:420px){.l-right{display:none}}
+@media (max-width:560px){.l-card{display:none}.l-phone{width:min(78vw,300px)!important;aspect-ratio:9/15}}
 .l-tag{display:inline-flex;gap:8px;align-items:center;background:rgba(14,14,16,.35);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
 .l-tag b{width:8px;height:8px;border-radius:50%;background:#cdf564;box-shadow:0 0 0 0 #cdf564;animation:ping 1.6s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
@@ -114,7 +131,7 @@ button,input{font:inherit;color:inherit}
     </div>
   </div>
   <div class="l-right" aria-hidden="true">
-    <div class="l-phone"><video src="clips/moon.mp4" autoplay muted loop playsinline preload="auto" onerror="this.remove()"></video><span>the trench crew</span></div>
+    <div class="l-phone tg"><div class="tg-h"><i class="tg-av" style="background:#f037a5">🔥</i><div><b>TRENCH CREW 🔥</b><small id="tgSub">4,201 members, 69 online</small></div></div><div class="tg-pin">📌 Pinned: $TRENCHED · CA coming soon</div><div class="tg-body" id="tgBody"></div><div class="tg-in"><span>Message</span><i>➤</i></div></div>
     <div class="l-card" id="lcard"></div>
   </div></div>
   <div class="l-mq" id="lmq"></div>
@@ -1086,6 +1103,42 @@ fitTitle();addEventListener('resize',fitTitle);
 if(document.fonts){document.fonts.ready.then(fitTitle);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitTitle);}
 [300,1000,2500].forEach(ms=>setTimeout(fitTitle,ms));
 try{$('#lcard').innerHTML=TrenchedCard.svg({w:'7xKp…Q2vR',p:-18427,n:412,r:32,b:'GIGASLOP',f:'NOODLE',m:51460,k:'@trenchwizard',x:'@0xBagDaddy',c:0});}catch(e){}
+// Telegram roast chat (fictional Trench Crew characters)
+(function(){const body=$('#tgBody');if(!body)return;
+  const P={shiba:['Shiba Calls','#ffb02e','🐕'],coon:['raccoon.dev','#8d67ab','🦝'],ham:['bagholder_hammy','#ff6b9d','🐹'],owl:['owl.onchain','#509bf5','🦉'],frog:['blue frog #4417','#1ed760','🐸']};
+  const script=[
+    ['shiba','gm degens. called the top on 3 coins this week 📈',''],
+    ['coon','you called the top because you WERE the top. sold on all of them 💀','😂 41'],
+    ['ham','bro I bought every single one of those calls','🫡 12'],
+    ['owl','pulled the bubblemap. 14 wallets, same funder, all buying 2 seconds before your "call" 🔍',''],
+    ['shiba','that’s my mum’s wallet. she’s very early',''],
+    ['st','🤡'],
+    ['frog','I copied @raccoon.dev’s wallet and now I live in a box','💀 88'],
+    ['coon','skill issue. should’ve copied my OTHER 11 wallets',''],
+    ['ham','down 94% but I’m still holding. it’s a long-term hold','🫡 23'],
+    ['owl','it went to zero 3 weeks ago hammy',''],
+    ['ham','so it can only go up from here',''],
+    ['st','🚀'],
+    ['shiba','new call: $NOODLE. dyor nfa ser 🍜',''],
+    ['owl','dev wallet holds 61% and the X account is 4 hours old',''],
+    ['frog','aped 40 SOL','🪦 102'],
+    ['coon','thanks for the exit liquidity 🫶',''],
+  ];
+  let i=0;
+  function bubble(row){const [who,txt,re]=row;const el=document.createElement('div');
+    if(who==='st'){const p=P.frog;el.className='tg-m';el.innerHTML=`<div class="tav" style="background:${p[1]}">${p[2]}</div><div class="tg-st">${txt}</div>`;return el;}
+    const p=P[who],me=who==='ham';el.className='tg-m'+(me?' me':'');
+    const t=new Date(Date.now()-((script.length-i)*47e3));const hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    el.innerHTML=`<div class="tav" style="background:${p[1]}">${p[2]}</div><div class="tg-b"><b style="color:${p[1]}">${esc(p[0])}</b>${esc(txt)}<em>${hh}</em>${re?`<span class="re">${esc(re)}</span>`:''}</div>`;return el;}
+  function step(){if(!body.isConnected)return;
+    if(i>=script.length){body.innerHTML='';i=0;}
+    const row=script[i];
+    const typing=document.createElement('div');typing.className='tg-m';const p=P[row[0]==='st'?'frog':row[0]];
+    typing.innerHTML=`<div class="tav" style="background:${p[1]}">${p[2]}</div><div class="tg-b tg-t"><i></i><i></i><i></i></div>`;
+    body.appendChild(typing);$('#tgSub').textContent=`${p[0]} is typing…`;
+    setTimeout(()=>{typing.replaceWith(bubble(row));i++;$('#tgSub').textContent='4,201 members, 69 online';
+      while(body.children.length>9)body.firstChild.remove();setTimeout(step,RM?1500:900+Math.random()*700);},RM?100:700+Math.min(1200,row[1].length*18));}
+  step();})();
 // $TRENCHED contract address slot (set TRENCHED_CA on the server)
 const TCA=window.TRENCHED_CA||'',TTK=window.TRENCHED_TICKER||'$TRENCHED';
 function caHtml(){return `<div class="ca"><span class="ca-t">${esc(TTK)}</span>${TCA?`<code>${esc(TCA.slice(0,6)+'…'+TCA.slice(-6))}</code><button type="button" class="ca-c" data-ca="1">Copy CA</button><a class="ca-l" href="https://pump.fun/coin/${encodeURIComponent(TCA)}" target="_blank" rel="noopener">pump.fun ↗</a>`:'<code>CA coming soon</code>'}</div>`;}
