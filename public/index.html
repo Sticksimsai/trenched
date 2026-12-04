@@ -216,14 +216,15 @@ button,input{font:inherit;color:inherit}
 .bars{position:fixed;top:14px;left:max(5vw,16px);right:max(5vw,16px);display:flex;gap:5px;z-index:60}
 .bars i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden;mix-blend-mode:difference}
 .bars i b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;will-change:transform}
-.top{position:fixed;top:30px;left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;align-items:center;z-index:61;color:#fff;mix-blend-mode:difference}
-.logo{font-family:var(--disp);font-weight:900;font-size:20px;font-variation-settings:'wdth' 130}
+.top{position:fixed;top:26px;left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;align-items:center;z-index:61;color:#fff}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:900;font-size:19px;font-variation-settings:'wdth' 130;color:#fff;background:rgba(14,14,16,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);padding:8px 16px 8px 12px;border-radius:999px;text-shadow:0 1px 8px rgba(0,0,0,.2)}.logo i{width:10px;height:10px;border-radius:50%;background:#cdf564;box-shadow:0 0 12px #cdf564;animation:alarm 1.2s ease-in-out infinite alternate}.logo em{font-style:normal;color:#cdf564}
+.tbtns{display:inline-flex;gap:8px}.top button{color:#fff;background:rgba(14,14,16,.28)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22)!important;transition:transform .2s var(--spring),background .2s}.top button:hover{transform:scale(1.08);background:rgba(14,14,16,.45)!important}.top button svg{width:18px;height:18px}
 .top button,.navb{background:none;border:0;cursor:pointer;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px;font-weight:800}
 .navs{position:fixed;right:max(5vw,16px);bottom:24px;z-index:61;display:flex;gap:10px}
 .navb{background:rgba(14,14,16,.85);color:#fff;transition:transform .25s var(--spring)}
 .navb:hover{transform:scale(1.12)}
 .src{position:fixed;left:max(5vw,16px);bottom:30px;right:160px;z-index:61;font-size:12px;line-height:1.35;color:#fff;mix-blend-mode:difference;opacity:.85}
-.demo-flag{position:fixed;top:72px;right:max(5vw,16px);z-index:62;background:#ffd23f;color:var(--ink);font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;transform:rotate(4deg)}
+.demo-flag{position:fixed;top:80px;right:max(5vw,16px);z-index:62;background:#ffd23f;color:var(--ink);font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;transform:rotate(4deg)}
 /* type */
 .lab{display:inline-block;padding:7px 14px;border-radius:999px;font-weight:700;font-size:15px;background:rgba(0,0,0,.12)}
 .dk .lab{background:rgba(255,255,255,.16)}
@@ -717,7 +718,7 @@ button,input{font:inherit;color:inherit}
 <section id="story">
   <div id="host"></div>
   <div class="bars" id="bars"></div>
-  <div class="top"><span class="logo">Trenched '26</span><span><button id="pauseBtn" aria-label="Pause">❚❚</button><button id="closeBtn" aria-label="Close">✕</button></span></div>
+  <div class="top"><span class="logo"><i></i>Trenched <em>'26</em></span><span class="tbtns"><button id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button><button id="closeBtn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></span></div>
   <div class="src" id="src"></div>
   <div class="navs"><button class="navb" id="prevBtn" aria-label="Previous">←</button><button class="navb" id="nextBtn" aria-label="Next">→</button></div>
   <div id="demoFlag"></div>
@@ -1247,7 +1248,7 @@ function tick(){cancelAnimationFrame(raf);startAt=performance.now()-elapsed;cons
   const f=t=>{if(paused)return;elapsed=t-startAt;bar.style.transform=`scaleX(${Math.min(1,elapsed/D)})`;
     if(elapsed>=D){if(cur<slides.length-1){lastPt=[85,50];cur++;render();}return;}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);}
 function go(dir,pt){const n=cur+dir;if(n<0||n>=slides.length)return;lastPt=pt||[dir>0?90:10,50];cur=n;render();}
-function setPaused(p){paused=p;$('#pauseBtn').textContent=p?'▶':'❚❚';if(!p)tick();}
+function setPaused(p){paused=p;$('#pauseBtn').innerHTML=p?'<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>';$('#pauseBtn').setAttribute('aria-label',p?'Play':'Pause');if(!p)tick();}
 function restart(){cancelAnimationFrame(raf);$('#story').style.display='none';$('#landing').style.display='flex';document.body.style.overflow='';$('#host').innerHTML='';}
 
 let downAt=0;
