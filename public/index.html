@@ -47,11 +47,22 @@ button,input{font:inherit;color:inherit}
 <style>
 #landing{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,90px) max(5vw,18px) 60px;color:#fff}
 #landing .fluid{background:#1e3264}
-.l-in{position:relative;z-index:3;max-width:1180px;width:100%;margin:0 auto}
+.l-in{position:relative;z-index:3;max-width:1320px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+.l-left{min-width:0}
+.l-right{position:relative;height:min(78vh,640px);min-height:420px}
+.l-phone{position:absolute;right:4%;top:2%;width:62%;aspect-ratio:9/14;border-radius:34px;overflow:hidden;background:#0e0e10;border:8px solid #0e0e10;box-shadow:0 40px 90px rgba(0,0,0,.4);transform:rotate(6deg);animation:floatA 7s ease-in-out infinite alternate}
+.l-phone video{width:100%;height:100%;object-fit:cover}
+.l-phone span{position:absolute;left:12px;bottom:12px;background:#cdf564;color:#0e0e10;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
+.l-card{position:absolute;left:0;bottom:0;width:58%;aspect-ratio:1080/1350;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45);transform:rotate(-7deg);animation:floatB 6s ease-in-out infinite alternate}
+.l-card svg{width:100%;height:100%;display:block}
+.l-card::after{content:"example";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(14,14,16,.7);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+@keyframes floatA{to{transform:rotate(3deg) translateY(-14px)}}@keyframes floatB{to{transform:rotate(-4deg) translateY(10px)}}
+@media (max-width:1000px){.l-in{grid-template-columns:minmax(0,1fr)}.l-right{height:auto;min-height:0;display:flex;justify-content:center;gap:14px;margin-top:10px}.l-phone,.l-card{position:relative;inset:auto;width:min(42vw,220px)}.l-phone{order:2}}
+@media (max-width:420px){.l-right{display:none}}
 .l-tag{display:inline-flex;gap:8px;align-items:center;background:rgba(14,14,16,.35);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
 .l-tag b{width:8px;height:8px;border-radius:50%;background:#cdf564;box-shadow:0 0 0 0 #cdf564;animation:ping 1.6s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.l-title{font-family:var(--disp);font-weight:900;font-size:clamp(64px,15vw,250px);line-height:.78;letter-spacing:-.03em;margin:22px 0 10px;font-variation-settings:'wdth' 120;display:flex;flex-wrap:wrap}
+.l-title{font-family:var(--disp);font-weight:900;font-size:clamp(48px,11vw,200px);max-width:100%;line-height:.78;letter-spacing:-.03em;margin:22px 0 10px;font-variation-settings:'wdth' 120;display:flex;flex-wrap:wrap}
 .l-title .ch{display:inline-block;transition:font-variation-settings .35s var(--spring),transform .35s var(--spring),color .2s;animation:chIn .9s var(--spring) both;animation-delay:calc(var(--i)*55ms);cursor:default}
 .l-title .ch:hover{font-variation-settings:'wdth' 50;transform:translateY(-6%) rotate(-4deg);color:#cdf564}
 .l-title{flex-direction:column;align-items:flex-start}
@@ -66,7 +77,7 @@ button,input{font:inherit;color:inherit}
 .l-title .yr{color:#cdf564;margin-left:.12em;text-shadow:0 .06em 0 #0e0e10}
 .l-in{text-shadow:0 2px 30px rgba(0,0,0,.22)}
 @keyframes chIn{0%{opacity:0;transform:translateY(60%) scaleY(1.6);font-variation-settings:'wdth' 50}100%{opacity:1;transform:none;font-variation-settings:'wdth' 120}}
-.l-sub{font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(22px,2.6vw,34px);max-width:30ch;line-height:1.15;animation:fadeUp .8s .6s var(--ease) both}
+.l-sub{font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(18px,2.1vw,30px);max-width:34ch;overflow-wrap:anywhere;line-height:1.15;animation:fadeUp .8s .6s var(--ease) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .l-form{margin-top:34px;display:flex;gap:8px;max-width:640px;background:rgba(14,14,16,.88);padding:8px;border-radius:999px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:fadeUp .8s .8s var(--ease) both}
 .l-form input{flex:1;border:0;background:transparent;color:#fff;padding:14px 20px;font-size:16px;outline:none}
@@ -87,7 +98,7 @@ button,input{font:inherit;color:inherit}
 <section id="landing">
   <div class="fluid" id="lfluid"><i style="--c:#f037a5"></i><i style="--c:#ff4632"></i><i style="--c:#8d67ab"></i><i style="--c:#509bf5"></i></div>
   <div class="noise"></div>
-  <div class="l-in">
+  <div class="l-in"><div class="l-left">
     <span class="l-tag"><b></b>The memecoin trenches, 2026 edition</span>
     <h1 class="l-title" id="ltitle" aria-label="Your 2026, Trenched"><span class="l-pre">Your 2026,</span></h1>
     <p class="l-sub">Your year of aping, rugging and getting drained — wrapped, roasted and ready to post. 18+.</p>
@@ -98,25 +109,13 @@ button,input{font:inherit;color:inherit}
     <div class="l-err" id="err" role="status"></div>
     <div id="caSlot" class="a-in"></div>
     <div class="l-row">
-      <button class="l-demo" id="demoBtn" type="button">Watch a demo wallet get roasted →</button>
-      <span class="l-note">18+ · explicit language. Read-only: no signatures to look. PnL and KOL labels via Solana Tracker. Allegations are reported as allegations. Not financial advice.</span>
+      <span class="l-note">18+ · explicit language · read-only, no wallet connect · not financial advice</span>
     </div>
   </div>
-  <details class="l-src">
-    <summary>Where the 2026 numbers come from</summary>
-    <ul>
-      <li>Memecoin market cap −48.4% (Jan 1 → Nov 24): BestBrokers via <a href="https://www.kucoin.com/news/flash/memecoin-market-cap-drops-48-in-2026-as-pump-fun-hits-10m-launches" target="_blank" rel="noopener">KuCoin News</a></li>
-      <li>No new $1B memecoin in 2026: <a href="https://x.com/i/trending/2117286383765078458" target="_blank" rel="noopener">X trending summary, Nov 2026</a></li>
-      <li>Pump.fun $1B lifetime revenue, March: <a href="https://www.theblock.co/post/393358/pump-fun-becomes-solanas-first-1b-revenue-platform" target="_blank" rel="noopener">The Block</a></li>
-      <li>Graduation rate 0.26% (June): <a href="https://theblock.co/news/ecosystems/2026-06-16-pump-fun-activity-craters-80-three-months-solana-fees-lower-traders-rotate-perps-404806" target="_blank" rel="noopener">The Block</a></li>
-      <li>~30k launches Jan 7: <a href="https://www.alchemii.io/blog/crypto-bear-market-memecoins" target="_blank" rel="noopener">Alchemii</a>; $370M PUMP burn Apr 29: <a href="https://memecoin.wiki/wiki/pump_buyback_program" target="_blank" rel="noopener">memecoin.wiki</a></li>
-      <li>SIAS (Feb): <a href="https://www.theblock.co/post/389385/cry-me-a-river-x-1m-article-winner-accused-of-profiting-600k-from-solana-memecoin-rug-pulls" target="_blank" rel="noopener">The Block</a>; RKC (May): <a href="https://invezz.com/news/2026/05/12/roaring-kitty-linked-rkc-rug-pull-sees-developer-wallets-cash-out-over-600k/" target="_blank" rel="noopener">Invezz</a>; +6,000% post-arrest pump: <a href="https://www.dextools.io/news/solana-memecoin-6000-percent-pump-creators-arrested-rugpull-es" target="_blank" rel="noopener">DEXTools</a></li>
-      <li>Weakest week since Mar 2024: <a href="https://ground.news/article/pumpfun-reclaims-solana-top-spot-as-memecoins-rebound-in-august" target="_blank" rel="noopener">Ground News</a>; $5.2B week: <a href="https://solanacompass.com/news/solana-memecoin-spot-volume-hits-52b-in-a-week-the-highest-reading-since-november-2025" target="_blank" rel="noopener">Solana Compass</a>; TRUMP +93.5% week: <a href="https://www.coingabbar.com/en/crypto-blogs-details/top-meme-coins-august-2026-trump-useless-pump-melania-pepe" target="_blank" rel="noopener">CoinGabbar</a></li>
-      <li>USELESS on BONKfun & Predict tab: <a href="https://solanacompass.com/projects/pumpfun" target="_blank" rel="noopener">Solana Compass</a>; JEANPHIL: <a href="https://cryptonews.net/news/altcoins/33592077/" target="_blank" rel="noopener">Cryptonews</a>; Oct ~1.5M launches: <a href="https://www.kucoin.com/news/flash/memecoin-market-cap-drops-48-in-2026-as-pump-fun-hits-10m-launches" target="_blank" rel="noopener">KuCoin News</a></li>
-      <li>Top memes Dec 2026: <a href="https://cryptonews.com/cryptocurrency/best-meme-coins/" target="_blank" rel="noopener">Cryptonews</a>; 73.3% of pump.fun traders in profit (Apr): CoinLaw via <a href="https://www.alchemii.io/blog/crypto-bear-market-memecoins" target="_blank" rel="noopener">Alchemii</a></li>
-      <li>Wallets & KOL leaderboard: <a href="https://docs.solanatracker.io/guides/pnl-v2/overview" target="_blank" rel="noopener">Solana Tracker PnL v2</a></li>
-    </ul>
-  </details>
+  <div class="l-right" aria-hidden="true">
+    <div class="l-phone"><video src="clips/moon.mp4" autoplay muted loop playsinline preload="auto" onerror="this.remove()"></video><span>the trench crew</span></div>
+    <div class="l-card" id="lcard"></div>
+  </div></div>
   <div class="l-mq" id="lmq"></div>
 </section>
 
@@ -1078,6 +1077,12 @@ function shareX(){const s=current.stats,c=club(current);
 
 /* ======================= landing + flow ======================= */
 $('#ltitle').insertAdjacentHTML('beforeend','<span style="white-space:nowrap;display:inline-flex;color:#cdf564;text-shadow:0 .05em 0 #0e0e10">'+[...'Trenched'].map((ch,i)=>`<span class="ch" style="--i:${i+3}">${ch}</span>`).join('')+'</span>');
+// shrink the headline until "Trenched" fits its column, at any width
+function fitTitle(){const t=$('#ltitle'),w=t.querySelector('span[style*="nowrap"]');if(!w)return;t.style.fontSize='';
+  const max=t.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(t).fontSize),n=0;
+  while(w.scrollWidth>max&&n++<40){fs*=.95;t.style.fontSize=fs+'px';}}
+fitTitle();addEventListener('resize',fitTitle);document.fonts&&document.fonts.ready.then(fitTitle);
+try{$('#lcard').innerHTML=TrenchedCard.svg({w:'7xKp…Q2vR',p:-18427,n:412,r:32,b:'GIGASLOP',f:'NOODLE',m:51460,k:'@trenchwizard',x:'@0xBagDaddy',c:0});}catch(e){}
 // $TRENCHED contract address slot (set TRENCHED_CA on the server)
 const TCA=window.TRENCHED_CA||'',TTK=window.TRENCHED_TICKER||'$TRENCHED';
 function caHtml(){return `<div class="ca"><span class="ca-t">${esc(TTK)}</span>${TCA?`<code>${esc(TCA.slice(0,6)+'…'+TCA.slice(-6))}</code><button type="button" class="ca-c" data-ca="1">Copy CA</button><a class="ca-l" href="https://pump.fun/coin/${encodeURIComponent(TCA)}" target="_blank" rel="noopener">pump.fun ↗</a>`:'<code>CA coming soon</code>'}</div>`;}
@@ -1099,7 +1104,6 @@ async function run(w){
 }
 $('#form').addEventListener('submit',e=>{e.preventDefault();const w=$('#wallet').value.trim();
   if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w)){$('#err').textContent="That doesn't look like a Solana address.";return;}run(w);});
-$('#demoBtn').onclick=async()=>{let k=null;if(window.TRENCHED_API!==null){try{k=kolsCache||await fetch(`${TRENCHED_API}/api/kols`).then(r=>r.ok?r.json():null);kolsCache=k;}catch(e){}}show(DEMO,k);};
 let adult=false;try{adult=localStorage.getItem('t26_18')==='1'}catch(e){}
 const gate=$('#gate');let pendingGo=null;
 function needAge(fn){if(adult)return fn();pendingGo=fn;gate.style.display='flex';}
