@@ -63,6 +63,7 @@ button,input{font:inherit;color:inherit}
 .tg-m .tav{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px}
 .tg-b{background:#182533;color:#e9eef3;border-radius:14px 14px 14px 4px;padding:6px 9px 5px;font-size:12.5px;line-height:1.3;position:relative}
 .tg-m.me .tg-b{background:#2b5278;border-radius:14px 14px 4px 14px}
+.tg-q{display:block;font-size:9px;color:#7f91a4;font-weight:700;letter-spacing:.04em;margin-top:2px}
 .tg-b b{display:block;font-size:11.5px;margin-bottom:1px}
 .tg-b em{font-style:normal;float:right;font-size:9.5px;color:#7f91a4;margin:5px 0 0 8px}
 .tg-b .re{position:absolute;right:-4px;bottom:-12px;background:#2b5278;border-radius:999px;font-size:11px;padding:1px 6px;animation:tgIn .3s .5s both}
@@ -131,7 +132,7 @@ button,input{font:inherit;color:inherit}
     </div>
   </div>
   <div class="l-right" aria-hidden="true">
-    <div class="l-phone tg"><div class="tg-h"><i class="tg-av" style="background:#f037a5">🔥</i><div><b>TRENCH CREW 🔥</b><small id="tgSub">4,201 members, 69 online</small></div></div><div class="tg-pin">📌 Pinned: $TRENCHED · CA coming soon</div><div class="tg-body" id="tgBody"></div><div class="tg-in"><span>Message</span><i>➤</i></div></div>
+    <div class="l-phone tg"><div class="tg-h"><i class="tg-av" style="background:#0e0e10;border:1px solid #cdf564">🕴️</i><div><b>THE CABAL 🕴️</b><small id="tgSub">1,337 members, 69 online</small></div></div><div class="tg-pin">📌 Pinned: $TRENCHED · CA coming soon</div><div class="tg-body" id="tgBody"></div><div class="tg-in"><span>Message</span><i>➤</i></div></div>
     <div class="l-card" id="lcard"></div>
   </div></div>
   <div class="l-mq" id="lmq"></div>
@@ -1105,38 +1106,41 @@ if(document.fonts){document.fonts.ready.then(fitTitle);document.fonts.addEventLi
 try{$('#lcard').innerHTML=TrenchedCard.svg({w:'7xKp…Q2vR',p:-18427,n:412,r:32,b:'GIGASLOP',f:'NOODLE',m:51460,k:'@trenchwizard',x:'@0xBagDaddy',c:0});}catch(e){}
 // Telegram roast chat (fictional Trench Crew characters)
 (function(){const body=$('#tgBody');if(!body)return;
-  const P={shiba:['Shiba Calls','#ffb02e','🐕'],coon:['raccoon.dev','#8d67ab','🦝'],ham:['bagholder_hammy','#ff6b9d','🐹'],owl:['owl.onchain','#509bf5','🦉'],frog:['blue frog #4417','#1ed760','🐸']};
+  const P={
+    bot:['KOL Tracker 🤖','#cdf564','📊'],bm:['Bubblemaps alert','#ffd23f','🔍'],
+    ansem:['Ansem ✓','#e9eef3','🐂'],beav:['beaverd ✓','#e9eef3','🦫'],hb:['Hunter Biden ✓','#e9eef3','💻'],
+    coon:['raccoon.dev','#8d67ab','🦝'],ham:['bagholder_hammy','#ff6b9d','🐹'],frog:['blue frog #4417','#1ed760','🐸'],shiba:['Shiba Calls','#ffb02e','🐕']};
   const script=[
-    ['shiba','gm degens. called the top on 3 coins this week 📈',''],
-    ['coon','you called the top because you WERE the top. sold on all of them 💀','😂 41'],
-    ['ham','bro I bought every single one of those calls','🫡 12'],
-    ['owl','pulled the bubblemap. 14 wallets, same funder, all buying 2 seconds before your "call" 🔍',''],
-    ['shiba','that’s my mum’s wallet. she’s very early',''],
+    ['bot','2026 realized PnL: Cented +$6.61M · Cupsey +$4.06M · theo +$3.28M · Decu +$2.6M',''],
+    ['ham','meanwhile me: −$18K 🙂','💀 64'],
+    ['bot','Cented: 308,666 trades in 357 days. median hold: 7 seconds',''],
+    ['coon','7 seconds is longer than hammy has ever held a winner','😂 41'],
+    ['ansem','had to give the trenches a stimmy',''],
+    ['shiba','$ANSEM +20,000% in a week. we are so back','🚀 88'],
+    ['bm','Nov 9: alleges @Cupseyy ran ~30 linked wallets selling into copy traders, ~$1.74M. Allegation, not a finding.',''],
+    ['frog','I was the copy trader','🪦 102'],
+    ['beav','cry me a river',''],
     ['st','🤡'],
-    ['frog','I copied @raccoon.dev’s wallet and now I live in a box','💀 88'],
-    ['coon','skill issue. should’ve copied my OTHER 11 wallets',''],
-    ['ham','down 94% but I’m still holding. it’s a long-term hold','🫡 23'],
-    ['owl','it went to zero 3 weeks ago hammy',''],
-    ['ham','so it can only go up from here',''],
-    ['st','🚀'],
-    ['shiba','new call: $NOODLE. dyor nfa ser 🍜',''],
-    ['owl','dev wallet holds 61% and the X account is 4 hours old',''],
-    ['frog','aped 40 SOL','🪦 102'],
+    ['hb','Token down 99%. Rug pull. Biden Crime Family. The list goes on.',''],
+    ['coon','he says it was the snipers. respect the hustle',''],
+    ['ansem','only the solana one',''],
+    ['bot','Nov 24: $2.57M out of Ansem’s wallet. $ANSEM −57% in under an hour',''],
+    ['ham','still holding. long-term hold','🫡 23'],
     ['coon','thanks for the exit liquidity 🫶',''],
   ];
   let i=0;
   function bubble(row){const [who,txt,re]=row;const el=document.createElement('div');
     if(who==='st'){const p=P.frog;el.className='tg-m';el.innerHTML=`<div class="tav" style="background:${p[1]}">${p[2]}</div><div class="tg-st">${txt}</div>`;return el;}
-    const p=P[who],me=who==='ham';el.className='tg-m'+(me?' me':'');
+    const p=P[who],me=who==='ham',real=['ansem','beav','hb'].includes(who);el.className='tg-m'+(me?' me':'');
     const t=new Date(Date.now()-((script.length-i)*47e3));const hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
-    el.innerHTML=`<div class="tav" style="background:${p[1]}">${p[2]}</div><div class="tg-b"><b style="color:${p[1]}">${esc(p[0])}</b>${esc(txt)}<em>${hh}</em>${re?`<span class="re">${esc(re)}</span>`:''}</div>`;return el;}
+    el.innerHTML=`<div class="tav" style="background:${p[1]}">${p[2]}</div><div class="tg-b"><b style="color:${p[1]}">${esc(p[0])}</b>${real?'“'+esc(txt)+'”<small class="tg-q">real post</small>':esc(txt)}<em>${hh}</em>${re?`<span class="re">${esc(re)}</span>`:''}</div>`;return el;}
   function step(){if(!body.isConnected)return;
     if(i>=script.length){body.innerHTML='';i=0;}
     const row=script[i];
     const typing=document.createElement('div');typing.className='tg-m';const p=P[row[0]==='st'?'frog':row[0]];
     typing.innerHTML=`<div class="tav" style="background:${p[1]}">${p[2]}</div><div class="tg-b tg-t"><i></i><i></i><i></i></div>`;
     body.appendChild(typing);$('#tgSub').textContent=`${p[0]} is typing…`;
-    setTimeout(()=>{typing.replaceWith(bubble(row));i++;$('#tgSub').textContent='4,201 members, 69 online';
+    setTimeout(()=>{typing.replaceWith(bubble(row));i++;$('#tgSub').textContent='1,337 members, 69 online';
       while(body.children.length>9)body.firstChild.remove();setTimeout(step,RM?1500:900+Math.random()*700);},RM?100:700+Math.min(1200,row[1].length*18));}
   step();})();
 // $TRENCHED contract address slot (set TRENCHED_CA on the server)
