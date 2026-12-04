@@ -39,3 +39,26 @@ SOLANATRACKER_API_KEY=xxx SOLANA_RPC_URL=https://mainnet.helius-rpc.com/?api-key
 
 ## Deploy (Render)
 Push to GitHub → New Blueprint (uses `render.yaml`) → set `SOLANATRACKER_API_KEY`. A lookup costs roughly 3–25 API calls; results are cached 30 min per wallet and lookups are rate-limited to 6/min per IP.
+
+## Payroll (creator fees → card holders)
+
+Every `SHIFT_HOURS` (default 2) the server:
+1. Claims $TRENCHED creator fees into the payout wallet (PumpPortal `collectCreatorFee`, signed server-side).
+2. Snapshots card holders with Helius DAS `getAssetsByGroup` on the collection (falls back to the minted-asset list if no collection is set).
+3. Keeps holders with at least `MIN_HOLD` $TRENCHED. Each holder counts once, however many cards they hold.
+4. Splits the pot (wallet balance minus `PAYOUT_RESERVE_SOL`, capped at `PAYOUT_MAX_SOL`): ~70% to the top 10 card posts by impressions gained since the last shift (X API `impression_count`), ~30% to 3 random eligible holders drawn from a Solana blockhash. No wallet gets more than 25% of a pot. Unused shares roll over.
+5. Publishes every shift on `/payroll`.
+
+Safety: nothing is sent unless `PAYOUT_LIVE=true` (dry runs still pick and publish winners). The payout key only lives in `PAYOUT_SECRET` on the server. Trigger a shift by hand with `curl -X POST -H "x-admin-key: $ADMIN_KEY" https://…/api/payroll/run`.
+
+| Env | What |
+| --- | --- |
+| `PAYROLL_ENABLED` | `true` to run the 2h scheduler |
+| `PAYOUT_LIVE` | `true` to actually send SOL (start with `false`) |
+| `PAYOUT_SECRET` | payout wallet secret key (base58 or JSON array). Should be the $TRENCHED creator wallet so it can claim fees |
+| `PAYOUT_MAX_SOL` / `PAYOUT_RESERVE_SOL` | per-shift cap / SOL never spent |
+| `MIN_HOLD` | minimum $TRENCHED (whole tokens) to be eligible; needs `TRENCHED_CA` |
+| `HELIUS_API_KEY` | DAS + RPC |
+| `COLLECTION_ADDRESS`, `COLLECTION_AUTHORITY_SECRET` | cards mint into this Metaplex Core collection. Create it once: `COLLECTION_AUTHORITY_SECRET=… node scripts/create-collection.js` |
+| `X_BEARER_TOKEN` | X API bearer token, for checking posts and reading impressions |
+| `ADMIN_KEY` | allows the manual shift endpoint |

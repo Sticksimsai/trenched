@@ -123,6 +123,7 @@ button,input{font:inherit;color:inherit}
 .l-form:focus-within{outline:3px solid #cdf564;outline-offset:3px}
 .l-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px;animation:fadeUp .8s 1s var(--ease) both}
 .l-demo{background:none;border:0;cursor:pointer;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.l-pay{display:inline-flex;align-items:center;background:#cdf564;color:#0e0e10;text-decoration:none;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .l-x{display:inline-flex;align-items:center;gap:10px;background:#0e0e10;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px 10px 14px;font-size:15px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s var(--spring)}.l-x:hover{transform:translateY(-2px) scale(1.03)}.l-x svg{width:18px;height:18px}.l-x b{font-weight:900}
 .l-note{font-size:14px;opacity:.8;max-width:56ch;line-height:1.5}
 .l-err{margin-top:14px;font-weight:700;color:#ffd23f;min-height:1.3em}
@@ -147,6 +148,7 @@ button,input{font:inherit;color:inherit}
     <div class="l-err" id="err" role="status"></div>
     <div id="caSlot" class="a-in"></div>
     <div class="l-row">
+      <a class="l-pay" href="/payroll">Payroll · holders get paid every 2h →</a>
       <a class="l-x" href="https://x.com/wrappedtrenches" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg><span>Follow <b>@wrappedtrenches</b></span></a>
       <span class="l-note">18+ · explicit language · read-only, no wallet connect · not financial advice</span>
     </div>
@@ -742,6 +744,11 @@ button,input{font:inherit;color:inherit}
 .nft-back{transform:rotateY(180deg);background:radial-gradient(circle at 30% 20%,#cdf564,transparent 45%),radial-gradient(circle at 80% 80%,#509bf5,transparent 50%),#f037a5;display:flex;align-items:center;justify-content:center}
 .nft-back b{font-family:var(--disp);font-weight:900;font-size:clamp(40px,5vw,72px);color:#0e0e10;transform:rotate(-8deg);text-align:center;line-height:.85}
 .shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(205,245,100,.35) 50%,rgba(240,55,165,.35) 55%,transparent 70%);background-size:250% 250%;background-position:var(--sx,50%) var(--sy,50%)}
+.payin{display:flex;flex-direction:column;gap:6px;background:rgba(14,14,16,.88);color:#fff;border-radius:18px;padding:12px 14px;max-width:460px}
+.payin b{font-family:var(--disp);font-weight:900;font-size:17px;color:#cdf564}.payin>span{font-size:13px;opacity:.85;line-height:1.35}.payin a{color:#cdf564}
+.payin div{display:flex;gap:6px}.payin input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#fff;font:inherit;font-size:14px;padding:9px 14px}
+.payin .btn{min-height:40px;font-size:14px;background:#cdf564;color:#0e0e10}.payin small{font-size:12px;min-height:1em}
+@media (max-width:900px){.payin>span{display:none}}
 .msteps[hidden],.mdone[hidden]{display:none!important}
 .msteps{list-style:none;display:flex;flex-direction:column;gap:6px;background:rgba(14,14,16,.88);color:#fff;border-radius:18px;padding:12px 14px;max-width:420px}
 .msteps li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;opacity:.45;transition:opacity .2s}
@@ -1265,6 +1272,7 @@ function buildSlides(d,kols){
       <div class="a" style="--d:1.3s">${caHtml()}</div>
       <ol class="msteps" id="mSteps" hidden>${MSTEPS.map((t,i)=>`<li data-i="${i}"><i></i><span>${t}</span></li>`).join('')}</ol>
       <div class="mdone" id="mDone" hidden></div>
+      <form class="payin a" style="--d:1.4s" id="payIn"><b>Get paid for posting</b><span>Post your card on X, then paste the link. Every 2h the top posts by impressions and 3 random holders split $TRENCHED fees. <a href="/payroll" target="_blank" rel="noopener">See payroll →</a></span><div><input name="u" placeholder="https://x.com/you/status/…" autocomplete="off"><button class="btn" type="submit">Enter</button></div><small id="payMsg"></small></form>
       <div class="mintmsg a" style="--d:1.2s" id="mintMsg">${d.minted?`Already minted · <a href="https://solscan.io/token/${esc(d.minted.asset)}" target="_blank" rel="noopener">view on Solscan</a>`:d.demo?'Demo wallet — unwrap your own wallet to mint.':''}</div></div>
     <div class="R nftw"><div class="nft3d" id="nft3d"><div class="nft-in"><div class="nft-face nft-back"><b>TRENCHED<br>'26</b></div><div class="nft-face nft-front">${TrenchedCard.svg(cd)}<div class="shine"></div></div></div></div></div>
   </div>`,'',{dur:600000,nft:true});
@@ -1316,6 +1324,12 @@ let downAt=0;
 $('#host').addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input'))return;downAt=Date.now();paused=true;});
 $('#host').addEventListener('pointerup',e=>{if(e.target.closest('button,a,input'))return;const held=Date.now()-downAt>350;paused=false;if(held){tick();return;}
   const x=e.clientX/innerWidth*100,y=e.clientY/innerHeight*100;go(x<30?-1:1,[x,y]);});
+$('#host').addEventListener('submit',async e=>{const f=e.target.closest('#payIn');if(!f)return;e.preventDefault();const m=$('#payMsg'),u=f.u.value.trim();
+  if(window.TRENCHED_API===null){m.textContent='Works on the live site.';return;}
+  if(current.demo){m.textContent='Unwrap and mint your own wallet first.';return;}
+  m.textContent='Checking your post…';
+  try{const r=await postJSON('/api/shares',{url:u,wallet:current.wallet});m.textContent=r.already?'Already entered ✓ — it counts every shift.':'You’re in ✓ — new impressions count toward every shift.';f.u.value='';}
+  catch(err){m.textContent=err.message||'Could not add that post.';}});
 $('#host').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='mint')mintCard(b);else if(a==='x')shareX();else if(a==='dl')downloadCard(b);else if(a==='again')restart();});
 $('#prevBtn').onclick=()=>go(-1);$('#nextBtn').onclick=()=>go(1);
 $('#pauseBtn').onclick=()=>setPaused(!paused);$('#closeBtn').onclick=restart;

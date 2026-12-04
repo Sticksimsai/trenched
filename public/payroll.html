@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payroll — Trenched '26</title>
+<meta name="description" content="Every 2 hours, $TRENCHED creator fees pay the top card shares on X and 3 random holders. Every payout, on-chain.">
+<meta property="og:title" content="Trenched '26 payroll">
+<meta property="og:description" content="Every 2 hours, $TRENCHED creator fees pay the top card shares on X and 3 random holders.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
+<style>
+:root{--disp:'Anybody',Impact,sans-serif;--body:'Schibsted Grotesk',system-ui,sans-serif;--lime:#cdf564;--pink:#f037a5;--ink:#0e0e10}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0d;color:#fff;font-family:var(--body);min-height:100vh}
+a{color:inherit}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 15% 10%,rgba(240,55,165,.35),transparent 70%),radial-gradient(50% 50% at 90% 20%,rgba(80,155,245,.3),transparent 70%),radial-gradient(60% 60% at 50% 100%,rgba(205,245,100,.18),transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:900;font-size:18px;font-variation-settings:'wdth' 130;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:8px 16px 8px 12px;border-radius:999px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}.logo em{font-style:normal;color:var(--lime)}
+.back{font-weight:800;text-decoration:none;background:var(--lime);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:14px}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(44px,7vw,96px);line-height:.9;letter-spacing:-.02em;margin:48px 0 14px;font-variation-settings:'wdth' 110}
+h1 em{font-style:normal;color:var(--lime)}
+.sub{font-size:clamp(16px,1.6vw,20px);opacity:.8;max-width:56ch}
+.mode{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+.mode b{width:8px;height:8px;border-radius:50%;background:#ffd23f}.mode.live b{background:#1ed760;box-shadow:0 0 10px #1ed760}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px}
+.stat small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.stat b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(24px,2.6vw,36px);margin-top:4px;font-variant-numeric:tabular-nums}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.how div{background:#fff;color:var(--ink);border-radius:20px;padding:16px}.how div:nth-child(2){background:var(--lime)}.how div:nth-child(3){background:var(--pink);color:#fff}
+.how b{display:block;font-family:var(--disp);font-weight:900;font-size:22px;margin-bottom:4px}.how p{font-size:14px;line-height:1.35}
+h2{font-family:var(--disp);font-weight:900;font-size:28px;margin-bottom:12px}
+.shift{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:16px;margin-bottom:12px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sh b{font-family:var(--disp);font-weight:900;font-size:20px}.sh span{font-size:13px;opacity:.65}
+.tag{font-size:11px;font-weight:900;letter-spacing:.08em;padding:3px 8px;border-radius:6px;background:#ffd23f;color:var(--ink);margin-left:8px;vertical-align:middle}
+.row{display:grid;grid-template-columns:80px 1fr auto auto;gap:12px;align-items:center;padding:9px 4px;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+.row .k{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;text-align:center}
+.row .k.top{background:var(--lime);color:var(--ink)}.row .k.random{background:var(--pink)}
+.row .w{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .w small{font-family:var(--body);opacity:.6;margin-left:8px}
+.row .s{font-family:var(--disp);font-weight:900;font-size:17px;color:#1ed760;font-variant-numeric:tabular-nums}
+.row .tx{font-size:12px;opacity:.75}
+.notes{font-size:12px;opacity:.6;margin-top:8px}
+.seed{font-size:11px;opacity:.5;margin-top:6px;font-family:ui-monospace,monospace;word-break:break-all}
+.empty{opacity:.7;padding:30px;text-align:center;border:2px dashed rgba(255,255,255,.15);border-radius:22px}
+.fine{font-size:12px;opacity:.55;margin-top:36px;line-height:1.5;max-width:80ch}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.row{grid-template-columns:64px 1fr auto}.row .tx{grid-column:2/-1}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="top"><a class="logo" href="/"><i></i>Trenched <em>'26</em></a><a class="back" href="/">Unwrap your wallet</a></div>
+  <h1>Trench <em>payroll.</em></h1>
+  <p class="sub" id="sub">Every shift, $TRENCHED creator fees get paid out to card holders. Every winner and every transaction is listed below.</p>
+  <div class="mode" id="mode"><b></b><span>Loading…</span></div>
+  <div class="stats">
+    <div class="stat"><small>Next shift in</small><b id="next">—</b></div>
+    <div class="stat"><small>Paid out</small><b id="total">—</b></div>
+    <div class="stat"><small>Shifts</small><b id="count">—</b></div>
+    <div class="stat"><small>Eligible holders</small><b id="elig">—</b></div>
+  </div>
+  <div class="how">
+    <div><b>1 · Mint</b><p>Unwrap your wallet and mint your card. Only the wallet the card is about can mint it — one per wallet.</p></div>
+    <div><b>2 · Hold + post</b><p id="howHold">Keep your card and a $TRENCHED bag. Post your card on X and paste the link on the site.</p></div>
+    <div><b>3 · Get paid</b><p id="howSplit">Each shift: ~70% to the top 10 card posts by new impressions, ~30% to 3 random eligible holders.</p></div>
+  </div>
+  <h2>Shifts</h2>
+  <div id="list"><div class="empty">Loading…</div></div>
+  <p class="fine" id="fine"></p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=w=>w?w.slice(0,4)+'…'+w.slice(-4):'';
+const sol=n=>(+n||0).toLocaleString('en-GB',{maximumFractionDigits:n<1?4:2})+' SOL';
+let data=null;
+function tick(){if(!data||!data.nextShiftAt){$('#next').textContent=data&&!data.enabled?'Paused':'—';return;}
+  let ms=Math.max(0,data.nextShiftAt-Date.now());const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+  $('#next').textContent=`${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;}
+function render(d){data=d;
+  $('#mode').className='mode'+(d.live?' live':'');$('#mode span').textContent=!d.enabled?'Payroll not started yet':d.live?`Live · every ${d.hours}h`:`Dry run · every ${d.hours}h — winners are picked, nothing is sent yet`;
+  if(d.minHold)$('#howHold').textContent=`Keep your card and at least ${d.minHold.toLocaleString('en-GB')} $TRENCHED. Post your card on X and paste the link on the site.`;
+  $('#howSplit').textContent=`Each shift: ~${Math.round(d.topShare*100)}% to the top ${d.topN} card posts by new impressions, ~${Math.round((1-d.topShare)*100)}% to ${d.randN} random eligible holders.`;
+  const paid=d.shifts.filter(s=>!s.dry).reduce((a,s)=>a+(s.paid||0),0);
+  $('#total').textContent=sol(paid);$('#count').textContent=d.shifts.length;$('#elig').textContent=d.shifts[0]?.eligible??'—';
+  $('#list').innerHTML=d.shifts.length?d.shifts.map(s=>`<div class="shift"><div class="sh"><div><b>${new Date(s.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b>${s.dry?'<span class="tag">DRY RUN</span>':''}</div><span>pot ${sol(s.pot)} · paid ${sol(s.paid)} · ${s.eligible??0}/${s.holders??0} holders eligible</span></div>
+    ${(s.winners||[]).map(w=>`<div class="row"><span class="k ${w.kind}">${w.kind==='top'?'Top post':'Random'}</span><span class="w">${esc(short(w.to))}${w.kind==='top'?`<small>${(w.impr||0).toLocaleString('en-GB')} new impressions · <a href="${esc(w.tweet)}" target="_blank" rel="noopener">post</a></small>`:''}</span><span class="s">${sol(w.sol)}</span><span class="tx">${w.tx?`<a href="https://solscan.io/tx/${esc(w.tx)}" target="_blank" rel="noopener">tx ↗</a>`:s.dry?'not sent':'pending'}</span></div>`).join('')||'<div class="notes">No winners this shift.</div>'}
+    ${s.notes&&s.notes.length?`<div class="notes">${s.notes.map(esc).join(' · ')}</div>`:''}
+    ${s.seed?`<div class="seed">random draw seed = sha256(blockhash ${esc(s.blockhash)} + ${esc(s.id)}) = ${esc(s.seed)}</div>`:''}</div>`).join(''):'<div class="empty">No shifts yet. The first one runs when payroll goes live.</div>';
+  $('#fine').innerHTML=`Payouts come from the payout wallet${d.payoutWallet?` <a href="https://solscan.io/account/${esc(d.payoutWallet)}" target="_blank" rel="noopener">${esc(short(d.payoutWallet))}</a>`:''}. Max ${sol(d.maxSol)} per shift. Each holder counts once, however many cards they hold. Impressions are the new views a post got since the last shift, read from the X API. Random winners are drawn from a Solana blockhash, so anyone can re-check the draw. Rewards aren't guaranteed and can change or stop. Not financial advice.`;
+  tick();}
+fetch('/api/payroll').then(r=>r.json()).then(render).catch(()=>{$('#list').innerHTML='<div class="empty">Payroll data unavailable right now.</div>';});
+setInterval(tick,1000);
+</script>
+</body>
+</html>

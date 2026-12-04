@@ -12,6 +12,7 @@ const card = require('./lib/card');
 const nft = require('./lib/nft');
 const art = require('./lib/art');
 const store = require('./lib/store');
+const payroll = require('./lib/payroll');
 for (const m of store.minted.values()) nft.minted.set(m.wallet, { asset: m.asset, signature: m.signature });
 
 const KEY = process.env.SOLANATRACKER_API_KEY || '';
@@ -142,6 +143,30 @@ http.createServer(async (req, res) => {
     }
     if (p === '/card.js') return send(res, 200, fs.readFileSync(CARD_JS, 'utf8'), 'application/javascript; charset=utf-8', { 'cache-control': 'public, max-age=300' });
 
+    if (p === '/api/collection.json') {
+      const base = baseUrl(req);
+      return send(res, 200, { name: "Trenched '26", symbol: 'TRENCHED', description: "Year-in-review cards for the Solana memecoin trenches. One card per wallet, minted by the wallet it's about.", image: `${base}/og.png`, external_url: base }, 'application/json', { 'cache-control': 'public, max-age=3600' });
+    }
+
+    if (p === '/api/payroll') return send(res, 200, payroll.publicView(), 'application/json', { 'cache-control': 'public, max-age=20' });
+
+    if (p === '/api/shares' && req.method === 'POST') {
+      if (limited('share:' + ipOf(req), 10)) return send(res, 429, { error: 'Slow down a bit.' });
+      const { url, wallet } = await readBody(req);
+      return send(res, 200, await payroll.submitShare(url, wallet));
+    }
+
+    if (p === '/api/payroll/run' && req.method === 'POST') {
+      const admin = process.env.ADMIN_KEY;
+      if (!admin || req.headers['x-admin-key'] !== admin) return send(res, 403, { error: 'Forbidden' });
+      return send(res, 200, await payroll.runShift({ reason: 'manual' }));
+    }
+
+    if (p === '/payroll') {
+      const f = path.join(__dirname, 'public', 'payroll.html');
+      return send(res, 200, fs.readFileSync(f, 'utf8'), 'text/html; charset=utf-8', { 'cache-control': 'no-cache' });
+    }
+
     if (p === '/api/minted') {
       const b = store.mintBoard(24);
       const view = (e) => ({ wallet: e.wallet, pnl: e.pnl, tokens: e.tokens, club: e.club, asset: e.asset, png: e.cardId ? `/api/nft/${e.cardId}.png` : null, at: e.at });
@@ -222,4 +247,4 @@ http.createServer(async (req, res) => {
     console.error(e);
     send(res, e.status || 502, { error: e.message || 'Upstream error' });
   }
-}).listen(PORT, () => console.log(`Trenched '26 on :${PORT} (${KEY ? 'live' : 'demo only'})`));
+}).listen(PORT, () => { console.log(`Trenched '26 on :${PORT} (${KEY ? 'live' : 'demo only'})`); payroll.start(); });
