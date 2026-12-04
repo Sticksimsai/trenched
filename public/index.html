@@ -110,7 +110,9 @@ button,input{font:inherit;color:inherit}
 .l-title .yr{color:#cdf564;margin-left:.12em;text-shadow:0 .06em 0 #0e0e10}
 .l-in{text-shadow:0 2px 30px rgba(0,0,0,.22)}
 @keyframes chIn{0%{opacity:0;transform:translateY(60%) scaleY(1.6);font-variation-settings:'wdth' 50}100%{opacity:1;transform:none;font-variation-settings:'wdth' 120}}
-.l-sub{font-family:var(--disp);font-style:italic;font-weight:500;font-size:clamp(18px,2.1vw,30px);max-width:34ch;overflow-wrap:anywhere;line-height:1.15;animation:fadeUp .8s .6s var(--ease) both}
+.l-sub{font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.2vw,32px);max-width:30ch;line-height:1.1;animation:fadeUp .8s .6s var(--ease) both}.l-sub em{font-style:italic;color:#cdf564}
+.l-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;animation:fadeUp .8s .75s var(--ease) both}.l-steps span{display:inline-flex;align-items:center;gap:8px;background:rgba(14,14,16,.35);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:7px 14px 7px 7px;border-radius:999px;font-weight:700;font-size:14px}.l-steps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#fff;color:#0e0e10;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}.l-steps .hot{background:#cdf564;color:#0e0e10;border-color:#cdf564}.l-steps .hot i{background:#0e0e10;color:#cdf564}.l-steps b{opacity:.5;font-weight:400}
+@media (max-width:600px){.l-steps b{display:none}.l-steps span{font-size:12px}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .l-form{margin-top:34px;display:flex;gap:8px;max-width:640px;background:rgba(14,14,16,.88);padding:8px;border-radius:999px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:fadeUp .8s .8s var(--ease) both}
 .l-form input{flex:1;border:0;background:transparent;color:#fff;padding:14px 20px;font-size:16px;outline:none}
@@ -123,7 +125,7 @@ button,input{font:inherit;color:inherit}
 .l-x{display:inline-flex;align-items:center;gap:10px;background:#0e0e10;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px 10px 14px;font-size:15px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s var(--spring)}.l-x:hover{transform:translateY(-2px) scale(1.03)}.l-x svg{width:18px;height:18px}.l-x b{font-weight:900}
 .l-note{font-size:14px;opacity:.8;max-width:56ch;line-height:1.5}
 .l-err{margin-top:14px;font-weight:700;color:#ffd23f;min-height:1.3em}
-.l-mq{position:relative;z-index:2;margin:44px -6vw 0;transform:rotate(-2.5deg)}
+.l-mq{position:relative;z-index:2;margin:44px -6vw 0;transform:rotate(-2.5deg)}.l-mq .mq{position:relative;left:0;right:0}
 .l-src{position:relative;z-index:3;max-width:1180px;width:100%;margin:46px auto 0;font-size:13px;line-height:1.6;opacity:.85}
 .l-src summary{cursor:pointer;font-weight:700}
 .l-src a{color:inherit}
@@ -135,7 +137,8 @@ button,input{font:inherit;color:inherit}
   <div class="l-in"><div class="l-left">
     <span class="l-tag"><b></b>The memecoin trenches, 2026 edition</span>
     <h1 class="l-title" id="ltitle" aria-label="Your 2026, Trenched"><span class="l-pre">Your 2026,</span></h1>
-    <p class="l-sub">Every ape, every rug, every 3am drain — your 2026 pulled straight from the chain and roasted slide by slide. Then mint your card as an NFT and make the pain permanent. 18+.</p>
+    <p class="l-sub">Every ape, rug and 3am drain — <em>roasted.</em></p>
+    <div class="l-steps"><span><i>1</i>Paste wallet</span><b>→</b><span><i>2</i>Get roasted</span><b>→</b><span class="hot"><i>3</i>Mint your card as an NFT</span></div>
     <form class="l-form" id="form" autocomplete="off">
       <input id="wallet" placeholder="Paste a Solana wallet address" spellcheck="false" aria-label="Solana wallet address">
       <button type="submit">Unwrap</button>
@@ -1509,7 +1512,7 @@ function caHtml(){return `<div class="ca"><span class="ca-t">${esc(TTK)}</span>$
 $('#caSlot').innerHTML=caHtml();
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]');if(!b)return;e.stopPropagation();
   try{await navigator.clipboard.writeText(TCA);b.textContent='Copied ✓';}catch(err){b.textContent=TCA;}setTimeout(()=>b.textContent='Copy CA',1600);},true);
-$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:420,fs:'clamp(22px,2.4vw,34px)'}).replace('class="mq','style="position:relative;left:0;right:0" class="mq');
+$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:260,fs:'clamp(24px,2.6vw,38px)'});
 const MSGS=['counting your rugs…','asking the KOLs what they did…','calculating cope…','finding your worst entry…','checking who sold to you…','measuring the fumbles…','rendering your receipt…'];
 const STEPS=['Pulling every 2026 trade','Scoring wins, Ls and bags','Finding your fumbles','Checking KOL wallets','Minting your card'];
 function loader(w){
