@@ -369,8 +369,8 @@ const C=(to,fmt='num',d=0)=>`<span data-to="${to}" data-fmt="${fmt}" data-d="${d
 function W(text,d=0){let i=0;return esc(text).split(/(\*[^*]+\*)/).map(seg=>{
   const hl=seg.startsWith('*');const words=(hl?seg.slice(1,-1):seg).split(/\s+/).filter(Boolean);
   if(hl)return `<span class="wd" style="--d:${d}s;--i:${i++}"><span class="hl">${words.join(' ')}</span></span>`;return words.map(w=>`<span class="wd" style="--d:${d}s;--i:${i++}"><span>${w}</span></span>`).join(' ');}).join(' ');}
-const coin=(t,cls='')=>`<div class="coin ${cls}">${t&&t.image?`<img src="${esc(t.image)}" alt="" crossorigin="anonymous" onerror="this.remove()">`:esc((t&&t.symbol||'?').slice(0,3))}</div>`;
-const ava=k=>`<div class="avatar">${k.avatar?`<img src="${esc(k.avatar)}" alt="" crossorigin="anonymous" onerror="this.remove()">`:esc((k.name||'?').slice(0,1).toUpperCase())}</div>`;
+const coin=(t,cls='')=>{const sym=esc((t&&t.symbol||'?').slice(0,3));return `<div class="coin ${cls}" data-sym="${sym}">${t&&t.image?`<img src="${esc(t.image)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=this.parentNode.dataset.sym">`:sym}</div>`};
+const ava=k=>`<div class="avatar" data-sym="${esc((k.name||'?').slice(0,1).toUpperCase())}">${k.avatar?`<img src="${esc(k.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=this.parentNode.dataset.sym">`:esc((k.name||'?').slice(0,1).toUpperCase())}</div>`;
 const handle=k=>k.twitter?'@'+k.twitter:k.name;
 const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const MQ=(text,{top,bottom,rot=-3,sp=22,bg='#0e0e10',fg='#fff',band=true,outline=false,rev=false,fs}={})=>{
@@ -483,7 +483,7 @@ function buildSlides(d,kols){
     add('var(--purple)',grid(
       L(`<span class="lab a">KOL leaderboard · realized PnL, 2026</span>`,`<h2 class="h h1">${W('The callers who *got paid*',.1)}</h2>`,
         worst&&worst.realized<0?`<div class="box a" style="--d:1.1s;max-width:420px"><div style="font-weight:700;font-size:14px;opacity:.7">Biggest L among tracked KOLs</div><div class="h h3">${esc(worst.name)} <span class="red">${usd(worst.realized)}</span></div></div>`:''),
-      R(`<div class="list">${top.map((k,i)=>`<div class="li slideR" style="--d:${.3+i*.12}s"><span class="n">${i+1}</span>${k.avatar?`<img class="coin sm" src="${esc(k.avatar)}" alt="" crossorigin="anonymous" onerror="this.style.visibility='hidden'">`:''}<span class="t"><b>${esc(k.name)}</b><small>${k.volume?usd(k.volume)+' volume':''}${k.tradingDays?' · '+k.tradingDays+' days trading':''}</small><div class="meter" style="--d:${.6+i*.12}s;width:${k.realized/mx*100}%;color:#8d67ab"></div></span><span class="v green">${usd(k.realized,{sign:true})}</span></div>`).join('')}</div>`)
+      R(`<div class="list">${top.map((k,i)=>`<div class="li slideR" style="--d:${.3+i*.12}s"><span class="n">${i+1}</span>${k.avatar?`<img class="coin sm" src="${esc(k.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:''}<span class="t"><b>${esc(k.name)}</b><small>${k.volume?usd(k.volume)+' volume':''}${k.tradingDays?' · '+k.tradingDays+' days trading':''}</small><div class="meter" style="--d:${.6+i*.12}s;width:${k.realized/mx*100}%;color:#8d67ab"></div></span><span class="v green">${usd(k.realized,{sign:true})}</span></div>`).join('')}</div>`)
     ),`Solana Tracker KOL leaderboard, ${esc(kols.period.start)} → ${esc(kols.period.end)}.`);
   } else add('var(--purple)',grid(
       L(`<span class="lab a">The KOLs</span>`,`<h2 class="h h1">${W('The callers *ate.*',.1)}</h2>`,
