@@ -96,7 +96,8 @@ button,input{font:inherit;color:inherit}
 .l-tag b{width:8px;height:8px;border-radius:50%;background:#cdf564;box-shadow:0 0 0 0 #cdf564;animation:ping 1.6s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .l-title{font-family:var(--disp);font-weight:900;font-size:clamp(48px,11vw,200px);max-width:100%;line-height:.78;letter-spacing:-.03em;margin:22px 0 10px;font-variation-settings:'wdth' 120;display:flex;flex-wrap:wrap}
-.l-title .ch{display:inline-block;transition:font-variation-settings .35s var(--spring),transform .35s var(--spring),color .2s;animation:chIn .9s var(--spring) both;animation-delay:calc(var(--i)*55ms);cursor:default}
+.l-title{visibility:hidden}.l-title.fit{visibility:visible}
+.l-title .ch{display:inline-block;transition:font-variation-settings .35s var(--spring),transform .35s var(--spring),color .2s;cursor:default;opacity:0}.l-title.fit .ch{animation:chIn .9s var(--spring) both;animation-delay:calc(var(--i)*55ms)}
 .l-title .ch:hover{font-variation-settings:'wdth' 50;transform:translateY(-6%) rotate(-4deg);color:#cdf564}
 .l-title{flex-direction:column;align-items:flex-start}
 .ca{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;background:rgba(14,14,16,.78);color:#fff;padding:8px 10px 8px 16px;border-radius:999px;font-size:14px}
@@ -106,7 +107,7 @@ button,input{font:inherit;color:inherit}
 .ca-l{background:rgba(255,255,255,.14);color:#fff}
 .slide .ca{background:#0e0e10}
 .partial{font-size:13px;font-weight:700;opacity:.8}
-.l-pre{display:block;font-size:.42em;line-height:1;letter-spacing:-.01em;margin-bottom:.06em;animation:fadeUp .7s .1s var(--ease) both}
+.l-pre{display:block;font-size:.42em;line-height:1;letter-spacing:-.01em;margin-bottom:.06em;opacity:0}.l-title.fit .l-pre{animation:fadeUp .7s .1s var(--ease) both}
 .l-title .yr{color:#cdf564;margin-left:.12em;text-shadow:0 .06em 0 #0e0e10}
 .l-in{text-shadow:0 2px 30px rgba(0,0,0,.22)}
 @keyframes chIn{0%{opacity:0;transform:translateY(60%) scaleY(1.6);font-variation-settings:'wdth' 50}100%{opacity:1;transform:none;font-variation-settings:'wdth' 120}}
@@ -1450,12 +1451,17 @@ function shareX(){const s=current.stats,c=club(current);
 /* ======================= landing + flow ======================= */
 $('#ltitle').insertAdjacentHTML('beforeend','<span style="white-space:nowrap;display:inline-flex;color:#cdf564;text-shadow:0 .05em 0 #0e0e10">'+[...'Trenched'].map((ch,i)=>`<span class="ch" style="--i:${i+3}">${ch}</span>`).join('')+'</span>');
 // shrink the headline until "Trenched" fits its column, at any width
-function fitTitle(){const t=$('#ltitle'),w=t.querySelector('span[style*="nowrap"]');if(!w)return;t.style.fontSize='';
-  const max=t.parentElement.getBoundingClientRect().width-8;let fs=parseFloat(getComputedStyle(t).fontSize),n=0;
-  while(w.getBoundingClientRect().width>max&&n++<60){fs*=.95;t.style.fontSize=fs+'px';}}
-fitTitle();addEventListener('resize',fitTitle);
-if(document.fonts){document.fonts.ready.then(fitTitle);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitTitle);}
-[300,1000,2500].forEach(ms=>setTimeout(fitTitle,ms));
+// Size the title in one synchronous pass (no paint in between), and only reveal it once the
+// web fonts are in, so it never shows big and then snaps smaller.
+function fitTitle(){const t=$('#ltitle'),w=t.querySelector('span[style*="nowrap"]');if(!w)return;
+  t.style.fontSize='';const max=t.parentElement.getBoundingClientRect().width-8;let fs=parseFloat(getComputedStyle(t).fontSize);
+  const ww=w.getBoundingClientRect().width;if(ww>max){fs=fs*max/ww;t.style.fontSize=fs+'px';
+    let n=0;while(w.getBoundingClientRect().width>max&&n++<20){fs*=.98;t.style.fontSize=fs+'px';}}}
+let titleShown=false;function showTitle(){fitTitle();if(!titleShown){titleShown=true;$('#ltitle').classList.add('fit');}}
+const fontsReady=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1800))]):Promise.resolve();
+fontsReady.then(()=>requestAnimationFrame(showTitle));
+addEventListener('resize',fitTitle);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>titleShown&&fitTitle());
 try{$('#lcard').innerHTML=TrenchedCard.svg({w:'7xKp…Q2vR',p:-18427,n:412,r:32,b:'GIGASLOP',f:'NOODLE',m:51460,k:'@trenchwizard',x:'@0xBagDaddy',c:0});}catch(e){}
 // Telegram roast chat (fictional Trench Crew characters)
 (function(){const body=$('#tgBody');if(!body)return;
