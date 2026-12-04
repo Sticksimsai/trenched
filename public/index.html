@@ -1149,7 +1149,7 @@ function caHtml(){return `<div class="ca"><span class="ca-t">${esc(TTK)}</span>$
 $('#caSlot').innerHTML=caHtml();
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]');if(!b)return;e.stopPropagation();
   try{await navigator.clipboard.writeText(TCA);b.textContent='Copied ✓';}catch(err){b.textContent=TCA;}setTimeout(()=>b.textContent='Copy CA',1600);},true);
-$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:40,fs:'clamp(22px,2.4vw,34px)'}).replace('class="mq','style="position:relative;left:0;right:0" class="mq');
+$('#lmq').innerHTML=MQ('−48% memecoin market cap ✶ 0 new $1B memes ✶ 0.26% graduation rate ✶ $370M of PUMP burned ✶ ',{rot:0,bg:'#0e0e10',fg:'#cdf564',sp:150,fs:'clamp(22px,2.4vw,34px)'}).replace('class="mq','style="position:relative;left:0;right:0" class="mq');
 const MSGS=['counting your rugs…','asking the KOLs what they did…','calculating cope…','finding your worst entry…','rewinding your tape…'];
 async function run(w){
   $('#err').textContent='';
